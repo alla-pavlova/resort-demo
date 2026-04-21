@@ -36,7 +36,7 @@ export default function SiteHeader({ brandName = "ALLSANUM", onStart }: Props) {
   const { theme, toggleTheme } = useTheme();
 
   const navigate = useNavigate();
-  const me = useMe();
+  const { me } = useMe();
   const { t, i18n } = useTranslation();
   const currentLang: "uk" | "ru" | "en" =
     i18n.language === "ru" ? "ru" : i18n.language === "en" ? "en" : "uk";

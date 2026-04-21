@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import type { CredentialResponse } from "@react-oauth/google";
 import { authApi, saveToken } from "../api/auth";
-import type { TokenOut } from "../api/types";
+import type { TokenOut } from "../api/authTypes";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
