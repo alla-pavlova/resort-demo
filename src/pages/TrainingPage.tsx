@@ -34,7 +34,7 @@ const focus: FocusItem[] = [
       "Скутість грудного відділу",
       "Мобільність тазу та кульшових",
       "Постава, слабкі стабілізатори",
-      "Зажими після сидячої роботи",
+      "Напруга після сидячої роботи",
     ],
     image: "/rehab/run.png",
     detailId: "focus-musculoskeletal",
@@ -44,9 +44,9 @@ const focus: FocusItem[] = [
     title: "Кардіо-респіраторна система",
     points: [
       "Поверхневе дихання",
-      "Вегето-судинні реакції на стрес",
+      "Реакції на стрес",
       "Напруга діафрагми та грудної клітки",
-      "Повернення витривалості м’яко",
+      "М’яке повернення витривалості",
     ],
     image: "/rehab/heart.png",
   },
@@ -54,10 +54,10 @@ const focus: FocusItem[] = [
     num: "03",
     title: "Нервова система та відновлення",
     points: [
-      "Хронічна втома, “перегорання”",
+      "Хронічна втома",
       "Тривожність, порушення сну",
       "Перенапруга та головні болі",
-      "Заспокоїти тіло через рух",
+      "Заспокоєння тіла через рух",
     ],
     image: "/rehab/spine.png",
   },
@@ -96,8 +96,7 @@ export default function TrainingPage() {
   const [selectedProgram, setSelectedProgram] = useState<ProgramDetail | null>(null);
   const [topicOpen, setTopicOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<TrainingTopicDetail | null>(null);
- 
-  // раскрытия
+
   const [aboutOpen, setAboutOpen] = useState(false);
   const [placesOpen, setPlacesOpen] = useState(false);
 
@@ -106,14 +105,13 @@ export default function TrainingPage() {
     setSelectedProgram(programMap.get(id) ?? null);
     setProgramOpen(true);
   };
-  
+
   const topicMap = useMemo(() => new Map(trainingTopicDetails.map((t) => [t.id, t])), []);
   const openTopic = (id: TrainingTopicDetail["id"]) => {
     setSelectedTopic(topicMap.get(id) ?? null);
     setTopicOpen(true);
   };
 
-  // превью текста (чтоб не “простыня”)
   const aboutPreview = useMemo(() => {
     const lines = irynaTextUA.split("\n").filter(Boolean);
     return lines.slice(0, 10).join("\n");
@@ -124,7 +122,7 @@ export default function TrainingPage() {
       <div className="page trainingPage">
         <PageHero
           title="Йогатерапія та тренування"
-          subtitle="Два простори. Один фокус — тіло + нервова система."
+          subtitle="Практики для відновлення, рухливості та стабільної опори в тілі."
           image="/hero/yoga_therapy.jpg"
           viberLink={viberLinks.group}
         />
@@ -134,8 +132,8 @@ export default function TrainingPage() {
             <div>
               <h1 className="pageTitle">Йогатерапія та тренування</h1>
               <p className="pageLead">
-                М’яко, стабільно, з відчутним результатом. Без культу «через біль» — ми дорослі, нам
-                таке не треба 😌
+                М’який і послідовний підхід до руху, відновлення та зміцнення тіла. Без
+                перевантаження, з увагою до самопочуття та реальних потреб людини.
               </p>
             </div>
 
@@ -150,12 +148,13 @@ export default function TrainingPage() {
             </div>
           </div>
 
-          {/* Блок 1 — методика (текст) с раскрытием */}
           <section className="section">
             <div className="card" style={{ padding: 18 }}>
               <div className="card__head" style={{ marginBottom: 10 }}>
-                <h2 style={{ margin: 0 }}>Що таке йогатерапія і як ми працюємо</h2>
-                <span className="muted">без “через біль”, з опорою на анатомію</span>
+                <h2 style={{ margin: 0 }}>Що таке йогатерапія і як побудований підхід</h2>
+                <span className="muted">
+                  м’яка практика з опорою на анатомію, рух і відновлення
+                </span>
               </div>
 
               <p className="muted" style={{ whiteSpace: "pre-line", margin: 0 }}>
@@ -170,7 +169,6 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* Локації / розклад — спрятать и раскрывать */}
           <section className="section">
             <div className="card" style={{ padding: 18 }}>
               <div className="card__head" style={{ marginBottom: 10 }}>
@@ -179,7 +177,8 @@ export default function TrainingPage() {
               </div>
 
               <p className="muted" style={{ marginTop: 6 }}>
-                Тут адреси, час занять та короткий опис. Зручно: не “шахматка” одразу на всю сторінку 🙂
+                Тут зібрані локації, час занять і короткий опис форматів, щоб було легко
+                обрати зручний варіант.
               </p>
 
               <div className="section__actions" style={{ marginTop: 12 }}>
@@ -257,17 +256,19 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* Відео тижня */}
           <section className="section">
             <div className="card" style={{ padding: 18 }}>
               <div className="card__head" style={{ marginBottom: 10 }}>
                 <h2 style={{ margin: 0 }}>{videoOfWeek.title}</h2>
-                <span className="muted">для дому, якщо не виходить офлайн</span>
+                <span className="muted">
+                  домашня практика для тих, кому зручніше займатися онлайн
+                </span>
               </div>
 
               <p className="muted" style={{ marginTop: 6 }}>
-                Друзі, якщо не можете ходити на тренування через зайнятість, сором’язливість або
-                фінанси — я регулярно викладаю нові відеоуроки на YouTube 💚🧡
+                Якщо зараз не виходить відвідувати заняття офлайн, можна почати з
+                домашніх практик. Онлайн-матеріали допомагають підтримувати регулярність
+                і поступово включати тіло в роботу.
               </p>
 
               <div
@@ -302,7 +303,6 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* З якими запитами */}
           <section className="section">
             <div className="pageTop" style={{ marginBottom: 10 }}>
               <div>
@@ -310,7 +310,8 @@ export default function TrainingPage() {
                   З якими запитами ми працюємо?
                 </h2>
                 <p className="pageLead">
-                  Йогатерапія + м’яка сила + міофасціальний реліз — щоб тіло стало стійким, а не “терпіло”.
+                  Йогатерапія, м’які силові формати та робота з напругою допомагають
+                  зробити тіло більш стійким, рухливим і витривалим у повсякденному житті.
                 </p>
               </div>
             </div>
@@ -346,9 +347,8 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* Програми */}
           <section className="section">
-            <h2 style={{ marginBottom: 10 }}>Рекомендуємо звернути увагу на авторські програми</h2>
+            <h2 style={{ marginBottom: 10 }}>Тематичні програми для різних запитів</h2>
 
             <div className="programGrid">
               {programs.map((c) => (
@@ -372,17 +372,17 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* Онлайн */}
           <section className="section">
             <div className="card" style={{ padding: 18 }}>
               <div className="card__head">
-                <h2 style={{ margin: 0 }}>Не виходить офлайн? Я поруч онлайн</h2>
+                <h2 style={{ margin: 0 }}>Не виходить офлайн? Доступний онлайн-формат</h2>
                 <span className="muted">YouTube + блог</span>
               </div>
 
               <p className="muted" style={{ marginTop: 8 }}>
-                Якщо зараз складно ходити на тренування — нічого страшного. Почни з домашніх практик.
-                А в блозі я розбираю питання по тілу й здоров’ю простою мовою.
+                Якщо зараз незручно відвідувати заняття офлайн, можна почати з домашніх
+                практик. У блозі також зібрані матеріали про тіло, рух і відновлення
+                простою та зрозумілою мовою.
               </p>
 
               <div className="section__actions" style={{ marginTop: 12 }}>
@@ -399,14 +399,14 @@ export default function TrainingPage() {
             </div>
           </section>
 
-          {/* Вартість */}
           <section className="section section--alt">
             <h2>Вартість</h2>
             <p className="pageLead" style={{ marginTop: 6 }}>
               💰 Тренування — <b>{pricing.training}</b>
             </p>
             <p className="muted">
-              Напиши: локація (Континент/ОМ), зручний день/час, та коротко твій запит.
+              Для запису вкажіть локацію, зручний день і час, а також коротко опишіть
+              свій запит.
             </p>
             <div className="section__actions">
               <a className="btn btn--primary" href={viberLinks.group} target="_blank" rel="noreferrer">

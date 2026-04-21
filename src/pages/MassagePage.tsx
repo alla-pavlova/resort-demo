@@ -25,7 +25,7 @@ export default function MassagePage() {
     <PageFrame>
       <PageHero
         title="Масаж"
-        subtitle="Терапевтичний, тайський та вісцеральні практики — м’яко, уважно, без поспіху."
+        subtitle="Терапевтичні, тайські та відновлювальні практики — м’яко, уважно, без перевантаження."
         image="/hero/face.jpg"
         viberLink={viberLinks.iryna}
         secondaryTo="/#massage"
@@ -37,7 +37,7 @@ export default function MassagePage() {
           <section className="section">
             <div className="section__actions" style={{ justifyContent: "flex-end" }}>
               <a className="btn btn--primary" href={viberLinks.iryna} target="_blank" rel="noreferrer">
-                Запис у Viber
+                Записатися у Viber
               </a>
               <Link className="btn" to="/#massage">
                 ← На головну
@@ -47,101 +47,100 @@ export default function MassagePage() {
             <section className="section">
               <h2>Напрямки масажу</h2>
 
-              {/* 1) VISERAL */}
               <div className="massageBlock">
                 <img src="/massage/visceral.jpg" alt="Вісцеральний масаж" />
                 <div>
-                  <h3>Вісцеральний масаж — основа відновлення</h3>
+                  <h3>Вісцеральний масаж</h3>
                   <p>
-                    Шлунково-кишковий тракт — це не просто травлення.
-                    Це біохімічна лабораторія організму, стан слизових,
-                    кровообіг, лімфовідтік та гормональний баланс.
+                    М’яка робота через живіт, спрямована на покращення рухливості тканин,
+                    кровообігу та загального балансу в тілі.
                   </p>
                   <p>
-                    Вісцеральний масаж — м’яка робота через черевну стінку,
-                    що відновлює фізіологічне положення органів,
-                    покращує кровообіг і лімфодренаж,
-                    повертає органам рухливість і функцію.
+                    Такий формат допомагає зменшити внутрішню напругу, покращити відчуття
+                    опори в тілі та підтримати процес відновлення.
                   </p>
 
-                  <button className="linkBtn" onClick={() => showDetails("visceral")}>
+                  <button className="linkBtn" onClick={() => showDetails("visceral")} type="button">
                     Детальніше →
                   </button>
                 </div>
               </div>
 
-              {/* 2) BREAST */}
               <div className="massageBlock reverse">
-                <img src="/massage/breast.jpg" alt="Масаж грудей" />
+                <img src="/massage/breast.jpg" alt="Масаж грудної зони" />
                 <div>
-                  <h3>Масаж грудей</h3>
+                  <h3>Масаж грудної зони</h3>
                   <p>
-                    Робота із застійними процесами, нормалізація
-                    крово- та лімфотоку, підтримка гормонального балансу.
+                    Делікатна робота для покращення крово- та лімфотоку, зменшення напруги
+                    в грудній клітці, плечах і прилеглих тканинах.
                   </p>
                   <p className="muted">
-                    Важливо: при підозрі або підтверджених онкозахворюваннях масаж не проводиться.
+                    Проводиться лише за відсутності протипоказань і має підтримувальний характер.
                   </p>
 
-                  <button className="linkBtn" onClick={() => showDetails("breast")}>
+                  <button className="linkBtn" onClick={() => showDetails("breast")} type="button">
                     Детальніше →
                   </button>
                 </div>
               </div>
 
-              {/* 3) THAI */}
               <div className="massageBlock">
                 <img src="/massage/thai.jpg" alt="Тайський масаж" />
                 <div>
                   <h3>Тайський масаж</h3>
                   <p>
-                    Глибока робота з тканинами, усунення застоїв і спазмів,
-                    мобілізація суглобів та витягнення.
+                    Формат глибокої, але контрольованої роботи з тілом, який поєднує
+                    натискання, мобілізацію суглобів і м’який стрейчинг.
                   </p>
-                  <p>М’яка альтернатива агресивним мануальним технікам.</p>
+                  <p>
+                    Допомагає зменшити скутість, покращити рухливість і повернути тілу легкість.
+                  </p>
 
-                  <button className="linkBtn" onClick={() => showDetails("thai")}>
+                  <button className="linkBtn" onClick={() => showDetails("thai")} type="button">
                     Детальніше →
                   </button>
                 </div>
               </div>
 
-              {/* 4) FACE */}
               <div className="massageBlock reverse">
                 <img src="/massage/face.jpg" alt="Міофасціальний масаж обличчя" />
                 <div>
                   <h3>Міофасціальний масаж обличчя</h3>
                   <p>
-                    Знімає м’язові спазми, покращує венозний та лімфатичний відтік,
-                    вирівнює тон обличчя та підвищує пружність шкіри.
+                    Робота з м’язовою напругою, відтоком і станом тканин у зоні обличчя,
+                    шиї та щелепи.
+                  </p>
+                  <p>
+                    Допомагає зменшити спазми, повернути легкість і покращити загальне
+                    відчуття комфорту.
                   </p>
 
-                  <button className="linkBtn" onClick={() => showDetails("face")}>
+                  <button className="linkBtn" onClick={() => showDetails("face")} type="button">
                     Детальніше →
                   </button>
                 </div>
               </div>
 
-              {/* 5) FULLBODY */}
               <div className="massageBlock">
                 <img src="/massage/fullbody.jpg" alt="Загальний масаж тіла" />
                 <div>
                   <h3>Загальний масаж тіла</h3>
                   <p>
-                    Комплексна міофасціальна робота з усім тілом:
-                    живіт, спина, шия, кінцівки та обличчя.
+                    Комплексна робота з тілом як єдиною системою: спина, шия, кінцівки,
+                    а за потреби — додаткові зони.
                   </p>
-                  <p>Тривалість: 1,5–2 години глибокої роботи.</p>
+                  <p>
+                    Тривалість сеансу дозволяє глибше опрацювати напругу та дати тілу
+                    повноцінне відновлення.
+                  </p>
 
-                  <button className="linkBtn" onClick={() => showDetails("fullbody")}>
+                  <button className="linkBtn" onClick={() => showDetails("fullbody")} type="button">
                     Детальніше →
                   </button>
                 </div>
               </div>
             </section>
           </section>
-
-          {/* ... твої секції “Як проходить”, “Запис” лишаються як є ... */}
         </main>
       </div>
 

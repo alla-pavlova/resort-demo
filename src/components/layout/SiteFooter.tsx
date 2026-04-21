@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import logo from "../../assets/logo.png"; // путь к png
+import logo from "../../assets/logo.png";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
@@ -12,26 +12,26 @@ export default function SiteFooter() {
     <footer className="footer" id="contacts">
       <div className="footer__inner">
 
-        <div className="footer__brand">
+        {/* НОВЫЙ БОЛЬШОЙ БРЕНД */}
+        <div className="footer__brand footer__brand--hero">
 
-          <Link to="/" className="brand" aria-label="На головну">
+          <Link to="/" className="footerBrand" aria-label="На головну">
 
-            <span className="brandLogo">
+            <img
+              src={logo}
+              alt={brandName}
+              className="footerBrand__logo"
+            />
 
-              <img
-                src={logo}
-                alt={brandName}
-                className="brandLogo__img"
-              />
+            <div className="footerBrand__text">
+              <div className="footerBrand__title">
+                {brandName}
+              </div>
 
-              <span className="brandName">
-                {brandName.slice(0, -1)}
-                <span className="brandAccent">
-                  {brandName.slice(-1)}
-                </span>
-              </span>
-
-            </span>
+              <div className="footerBrand__sub">
+                REHABILITATION
+              </div>
+            </div>
 
           </Link>
 
@@ -41,6 +41,7 @@ export default function SiteFooter() {
 
         </div>
 
+        {/* контакты */}
         <div className="footer__col">
           <div className="footer__title">
             {t("footer.contactsTitle")}
@@ -50,8 +51,8 @@ export default function SiteFooter() {
             +38 (000) 000-00-00
           </a>
 
-          <a className="footer__link" href="mailto:lebed@i.com">
-            lebed@i.com
+          <a className="footer__link" href="mailto:allsanum@studio.com">
+            allsanum@studio.com
           </a>
 
           <div className="footer__muted">
@@ -59,6 +60,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
+        {/* соцсети */}
         <div className="footer__col">
           <div className="footer__title">
             {t("footer.socialTitle")}
@@ -67,7 +69,7 @@ export default function SiteFooter() {
           <div className="footer__social">
             <a
               className="socialBtn"
-              href="https://www.instagram.com/irina.lebed.yoga/"
+              href="https://www.instagram.com/allsanum.in.the.city/"
               target="_blank"
               rel="noreferrer"
             >
@@ -76,7 +78,7 @@ export default function SiteFooter() {
 
             <a
               className="socialBtn"
-              href="https://www.facebook.com/irina.lebed.666819"
+              href="https://www.facebook.com/allsanum.in.the.city"
               target="_blank"
               rel="noreferrer"
             >

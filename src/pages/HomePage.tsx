@@ -73,10 +73,10 @@ export default function HomePage() {
         </section>
 
         <section className="section">
-          <h2>Трави</h2>
+          <h2>Реабілітація</h2>
           <p>{services ? services.herbs.join(" • ") : "Завантаження..."}</p>
           <div className="section__actions">
-            <Link className="btn btn--primary" to="/herbs">Авторські збори →</Link>
+            <Link className="btn btn--primary" to="/herbs">Авторські вправи →</Link>
             <a
               className="btn"
               href={contact?.viber?.group || viberLinks.group}

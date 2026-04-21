@@ -1,35 +1,19 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   shopCategories,
   shopProducts,
   type ShopCategory,
-  type ShopProduct,
 } from "../data/shopData";
 import "../styles/shop.css";
+import { useCart } from "../context/useCart";
 
 type SortType = "latest" | "cheap" | "expensive";
-
-type CartItem = {
-  id: number;
-  slug: string;
-  title: string;
-  price: number;
-  image: string;
-  quantity: number;
-};
 
 export default function ShopPage() {
   const [activeCategory, setActiveCategory] = useState<ShopCategory>("all");
   const [sortBy, setSortBy] = useState<SortType>("latest");
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem("lebedi-shop-cart");
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem("lebedi-shop-cart", JSON.stringify(cart));
-  }, [cart]);
+  const { addToCart, totalCount } = useCart();
 
   const filteredProducts = useMemo(() => {
     let items = [...shopProducts];
@@ -49,40 +33,13 @@ export default function ShopPage() {
     return items;
   }, [activeCategory, sortBy]);
 
-  const addToCart = (product: ShopProduct) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [
-        ...prev,
-        {
-          id: product.id,
-          slug: product.slug,
-          title: product.title,
-          price: product.price,
-          image: product.image,
-          quantity: 1,
-        },
-      ];
-    });
-  };
-
-  const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="shopPage">
       <section className="shopHero">
         <div className="container shopHero__inner">
           <div className="shopHero__content">
-            <div className="shopHero__eyebrow">LebedI Store</div>
+            <div className="shopHero__eyebrow">ALLSANUM STORE</div>
             <h1 className="shopHero__title">Магазин для здоров’я, руху та відновлення</h1>
             <p className="shopHero__text">
               Добірка корисних товарів для занять, самомасажу, м’якого відновлення та
@@ -206,14 +163,14 @@ export default function ShopPage() {
                       <button
                         className="shopCard__btn shopCard__btn--primary"
                         type="button"
-                        onClick={() => addToCart(product)}
+                        onClick={() => addToCart(String(product.id))}
                       >
                         У кошик
                       </button>
 
                       <Link
-                        className="shopCard__btn shopCard__btn--ghost shopCard__linkBtn"
-                        to={`/shop/${product.slug}`}
+                        to={`/shop/${product.slug ?? product.id}`}
+                        className="shopCard__btn shopCard__btn--ghost"
                       >
                         Детальніше
                       </Link>

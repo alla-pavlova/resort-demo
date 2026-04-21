@@ -30,7 +30,7 @@ function prettyRoute(path: string) {
   if (path.startsWith("/schedule")) return "Schedule";
   if (path.startsWith("/massage")) return "Massage";
   if (path.startsWith("/training")) return "Training";
-  if (path.startsWith("/herbs")) return "Herbs";
+  if (path.startsWith("/rehabilitation")) return "Rehabilitation";
   if (path.startsWith("/reviews")) return "Reviews";
   if (path.startsWith("/about")) return "About";
   if (path.startsWith("/cart")) return "Cart";

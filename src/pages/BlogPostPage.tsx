@@ -76,13 +76,22 @@ export default function BlogPostPage() {
                     відкрити на YouTube
                   </a>
                 </div>
-                <Link to="/blog" className="breadcrumb">
-                  ← До списку статей
-                </Link>
               </div>
             ))}
+
+            <div className="blogBack">
+              <Link to="/blog" className="blogBack__link">
+                ← До списку статей
+              </Link>
+            </div>
           </div>
-        ) : null}
+        ) : (
+          <div className="blogBack">
+            <Link to="/blog" className="blogBack__link">
+              ← До списку статей
+            </Link>
+          </div>
+        )}
       </main>
     </div>
    </PageFrame>

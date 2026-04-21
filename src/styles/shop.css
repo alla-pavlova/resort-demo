@@ -1,19 +1,24 @@
 .shopPage{
-  background:
-    radial-gradient(circle at top left, rgba(168, 136, 255, 0.08), transparent 28%),
-    linear-gradient(180deg, #fcfaf8 0%, #f7f4ef 100%);
   min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(62,199,183,.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(255,79,163,.08), transparent 24%),
+    linear-gradient(180deg, #fcfeff 0%, #f4f7f8 100%);
 }
 
-/* HERO */
+/* =========================
+   HERO
+   ========================= */
+
 .shopHero{
   position: relative;
   overflow: hidden;
   min-height: 360px;
   display: flex;
   align-items: center;
+
   background:
-    linear-gradient(90deg, rgba(20, 16, 34, 0.82), rgba(20, 16, 34, 0.38)),
+    linear-gradient(90deg, rgba(244,247,248,.78), rgba(244,247,248,.28)),
     url("/hero/shop-hero.jpg") center/cover no-repeat;
 }
 
@@ -25,21 +30,24 @@
 
 .shopHero__content{
   max-width: 560px;
-  color: #fff;
+  color: var(--ink);
 }
 
 .shopHero__eyebrow{
   display: inline-block;
   margin-bottom: 14px;
   padding: 8px 14px;
+
   border-radius: 999px;
-  background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.22);
+  border: 1px solid rgba(0,0,0,.05);
+  background: rgba(255,255,255,.72);
   backdrop-filter: blur(8px);
+
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
+  color: var(--primary-2);
 }
 
 .shopHero__title{
@@ -48,13 +56,14 @@
   line-height: 1.02;
   font-weight: 900;
   letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
 .shopHero__text{
   margin: 0 0 24px;
   font-size: 17px;
   line-height: 1.6;
-  color: rgba(255,255,255,0.92);
+  color: var(--ink-soft);
 }
 
 .shopHero__button{
@@ -63,23 +72,29 @@
   justify-content: center;
   min-height: 48px;
   padding: 0 20px;
+
   border-radius: 999px;
   text-decoration: none;
   font-weight: 800;
-  color: #241b3d;
-  background: linear-gradient(135deg, #f5d3c8, #dcd4ff);
-  box-shadow: 0 14px 34px rgba(27, 18, 57, 0.24);
+
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 14px 34px rgba(62,199,183,.22);
+
   transition: transform .22s ease, box-shadow .22s ease;
 }
 
 .shopHero__button:hover{
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px rgba(27, 18, 57, 0.28);
+  box-shadow: 0 18px 40px rgba(62,199,183,.28);
 }
 
-/* PROMO */
+/* =========================
+   PROMO
+   ========================= */
+
 .shopPromo{
-  background: linear-gradient(135deg, #67343f, #6f3c42);
+  background: linear-gradient(135deg, rgba(255,79,163,.92), rgba(217,61,136,.92));
   color: #fff;
 }
 
@@ -93,13 +108,13 @@
 }
 
 .shopPromo__title{
+  margin-bottom: 6px;
   font-size: 24px;
   font-weight: 900;
-  margin-bottom: 6px;
 }
 
 .shopPromo__text{
-  color: rgba(255,255,255,0.88);
+  color: rgba(255,255,255,.90);
   line-height: 1.5;
 }
 
@@ -107,13 +122,16 @@
   white-space: nowrap;
   text-decoration: none;
   background: #fff;
-  color: #4c2932;
+  color: var(--health-pink-dark, #d93d88);
   padding: 12px 18px;
   border-radius: 12px;
   font-weight: 800;
 }
 
-/* CATALOG */
+/* =========================
+   CATALOG
+   ========================= */
+
 .shopCatalog{
   padding-top: 34px;
   padding-bottom: 64px;
@@ -124,7 +142,8 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
-  color: #7a6e69;
+
+  color: var(--ink-muted);
   font-size: 14px;
 }
 
@@ -140,14 +159,20 @@
   align-items: start;
 }
 
+/* =========================
+   SIDEBAR
+   ========================= */
+
 .shopSidebar__card{
   position: sticky;
   top: 96px;
-  background: rgba(255,255,255,0.82);
-  border: 1px solid rgba(110, 92, 164, 0.10);
-  box-shadow: 0 12px 32px rgba(70, 44, 88, 0.08);
-  border-radius: 24px;
+
   padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(0,0,0,.05);
+
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 12px 32px rgba(31,56,76,.08);
   backdrop-filter: blur(8px);
 }
 
@@ -155,7 +180,7 @@
   margin: 0 0 16px;
   font-size: 20px;
   font-weight: 900;
-  color: #2f2438;
+  color: var(--ink);
 }
 
 .shopSidebar__nav{
@@ -166,28 +191,35 @@
 
 .shopSidebar__link{
   width: 100%;
-  text-align: left;
+  padding: 12px 14px;
+
   border: 0;
   border-radius: 14px;
-  padding: 12px 14px;
   background: transparent;
-  color: #5f514c;
+
+  text-align: left;
+  color: var(--ink-soft);
   font-size: 15px;
   font-weight: 700;
+
   cursor: pointer;
   transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 
 .shopSidebar__link:hover{
-  background: rgba(132, 105, 240, 0.08);
-  color: #4c3ea3;
+  background: rgba(62,199,183,.08);
+  color: var(--primary-2);
   transform: translateX(3px);
 }
 
 .shopSidebar__link.is-active{
-  background: linear-gradient(135deg, rgba(233, 222, 255, 0.95), rgba(252, 227, 221, 0.95));
-  color: #35276f;
+  background: linear-gradient(135deg, rgba(62,199,183,.10), rgba(255,79,163,.10));
+  color: var(--ink);
 }
+
+/* =========================
+   TOOLBAR
+   ========================= */
 
 .shopToolbar{
   display: flex;
@@ -199,19 +231,25 @@
 }
 
 .shopToolbar__results{
-  color: #5d5251;
+  color: var(--ink-soft);
   font-size: 15px;
 }
 
 .shopToolbar__select{
   min-height: 42px;
-  border-radius: 12px;
-  border: 1px solid rgba(87, 63, 137, 0.16);
-  background: #fff;
   padding: 0 14px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: #fff;
+
   font-size: 14px;
-  color: #3b2f43;
+  color: var(--ink);
 }
+
+/* =========================
+   PRODUCT GRID
+   ========================= */
 
 .shopGrid{
   display: grid;
@@ -220,24 +258,28 @@
 }
 
 .shopCard{
-  background: rgba(255,255,255,0.9);
-  border: 1px solid rgba(101, 73, 153, 0.09);
-  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(64, 43, 87, 0.08);
-  transition: transform .24s ease, box-shadow .24s ease;
+
+  border-radius: 24px;
+  border: 1px solid rgba(0,0,0,.05);
+  background: rgba(255,255,255,.92);
+
+  box-shadow: 0 16px 36px rgba(31,56,76,.08);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
 }
 
 .shopCard:hover{
   transform: translateY(-5px);
-  box-shadow: 0 22px 44px rgba(64, 43, 87, 0.13);
+  border-color: rgba(255,79,163,.12);
+  box-shadow: 0 22px 44px rgba(31,56,76,.12);
 }
 
 .shopCard__imageWrap{
   position: relative;
-  aspect-ratio: 1 / 1;
-  background: linear-gradient(180deg, #f7f2ee, #f1edf8);
   overflow: hidden;
+  aspect-ratio: 1 / 1;
+
+  background: linear-gradient(180deg, #f8fbfc, #f8f2f7);
 }
 
 .shopCard__image{
@@ -252,8 +294,10 @@
   top: 12px;
   left: 12px;
   z-index: 2;
+
   padding: 7px 10px;
   border-radius: 999px;
+
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .08em;
@@ -265,11 +309,11 @@
 }
 
 .shopCard__badge--hit{
-  background: #6b54d9;
+  background: var(--primary-2);
 }
 
 .shopCard__badge--sale{
-  background: #cf5c63;
+  background: var(--accent);
 }
 
 .shopCard__body{
@@ -279,10 +323,11 @@
 .shopCard__title{
   margin: 0 0 12px;
   min-height: 48px;
+
   font-size: 17px;
   line-height: 1.4;
   font-weight: 800;
-  color: #2d2431;
+  color: var(--ink);
 }
 
 .shopCard__priceRow{
@@ -295,12 +340,12 @@
 .shopCard__price{
   font-size: 20px;
   font-weight: 900;
-  color: #3b255f;
+  color: var(--primary-2);
 }
 
 .shopCard__oldPrice{
   font-size: 14px;
-  color: #9e8f8b;
+  color: var(--ink-muted);
   text-decoration: line-through;
 }
 
@@ -325,16 +370,19 @@
 .shopCard__btn--primary{
   border: 0;
   color: #fff;
-  background: linear-gradient(135deg, #6e55ea, #9d7cff);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
 }
 
 .shopCard__btn--ghost{
-  border: 1px solid rgba(91, 67, 143, 0.16);
+  border: 1px solid rgba(0,0,0,.08);
   background: #fff;
-  color: #463563;
+  color: var(--ink);
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+   ========================= */
+
 @media (max-width: 1100px){
   .shopGrid{
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -367,5 +415,465 @@
 
   .shopCard__actions{
     flex-direction: column;
+  }
+}
+
+/* =========================================
+   SHOP — FIXED THEME / HEADER / HERO / PROMO
+   вставить В САМЫЙ КОНЕЦ файла
+   ========================================= */
+
+/* ---------- brand accent for promo ---------- */
+:root{
+  --brand-a-1: #ff8a4c;
+  --brand-a-2: #ff4fa3;
+  --brand-a-3: #ff6f7d;
+}
+
+/* ---------- transparent header ---------- */
+.header{
+  transition:
+    background .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+/* светлая тема — прозрачный хедер поверх hero */
+html[data-theme="light"] .header{
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.88),
+    rgba(255,255,255,.64),
+    rgba(255,255,255,0)
+  );
+  backdrop-filter: blur(8px);
+}
+
+/* тёмная тема — прозрачный красивый хедер */
+html[data-theme="dark"] .header{
+  background: linear-gradient(
+    to bottom,
+    rgba(15,23,32,.88),
+    rgba(15,23,32,.66),
+    rgba(15,23,32,0)
+  );
+  backdrop-filter: blur(10px);
+  box-shadow: none;
+}
+
+/* если у тебя есть класс при скролле — будет плотнее и читабельнее */
+.header.is-scrolled,
+.header.header--scrolled,
+html[data-theme="light"] .header.is-scrolled,
+html[data-theme="light"] .header.header--scrolled{
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(31,56,76,.08);
+}
+
+html[data-theme="dark"] .header.is-scrolled,
+html[data-theme="dark"] .header.header--scrolled{
+  background: rgba(11,18,32,.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+}
+
+/* ---------- header nav / icons ---------- */
+/* подстрой под свои реальные классы навигации */
+.header a,
+.header button,
+.header .nav a,
+.header .menu a,
+.header .headerNav a,
+.header .headerActions button,
+.header .iconButton{
+  transition: color .18s ease, opacity .18s ease, border-color .18s ease, background .18s ease;
+}
+
+html[data-theme="light"] .header a,
+html[data-theme="light"] .header button,
+html[data-theme="light"] .header .nav a,
+html[data-theme="light"] .header .menu a,
+html[data-theme="light"] .header .headerNav a{
+  color: #1f2937;
+}
+
+html[data-theme="light"] .header a:hover,
+html[data-theme="light"] .header button:hover,
+html[data-theme="light"] .header .nav a:hover,
+html[data-theme="light"] .header .menu a:hover,
+html[data-theme="light"] .header .headerNav a:hover{
+  color: #111827;
+}
+
+html[data-theme="dark"] .header a,
+html[data-theme="dark"] .header button,
+html[data-theme="dark"] .header .nav a,
+html[data-theme="dark"] .header .menu a,
+html[data-theme="dark"] .header .headerNav a{
+  color: rgba(255,255,255,.82);
+}
+
+html[data-theme="dark"] .header a:hover,
+html[data-theme="dark"] .header button:hover,
+html[data-theme="dark"] .header .nav a:hover,
+html[data-theme="dark"] .header .menu a:hover,
+html[data-theme="dark"] .header .headerNav a:hover{
+  color: #ffffff;
+}
+
+/* активный пункт меню */
+.header a.active,
+.header .nav a.active,
+.header .menu a.active,
+.header .headerNav a.active,
+.header .is-active{
+  color: #ffffff;
+}
+
+html[data-theme="light"] .header a.active,
+html[data-theme="light"] .header .nav a.active,
+html[data-theme="light"] .header .menu a.active,
+html[data-theme="light"] .header .headerNav a.active,
+html[data-theme="light"] .header .is-active{
+  color: #111827;
+}
+
+/* круглые иконки справа */
+.header .iconButton,
+.header .headerActions button,
+.header .circleBtn{
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+}
+
+html[data-theme="light"] .header .iconButton,
+html[data-theme="light"] .header .headerActions button,
+html[data-theme="light"] .header .circleBtn{
+  border: 1px solid rgba(31,41,55,.14);
+  background: rgba(255,255,255,.72);
+}
+
+html[data-theme="dark"] .header .iconButton,
+html[data-theme="dark"] .header .headerActions button,
+html[data-theme="dark"] .header .circleBtn{
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: #fff;
+}
+
+/* ---------- page background ---------- */
+html[data-theme="dark"] .shopPage{
+  background:
+    radial-gradient(circle at top left, rgba(62,199,183,.10), transparent 28%),
+    radial-gradient(circle at top right, rgba(255,79,163,.10), transparent 24%),
+    linear-gradient(180deg, #0b1220 0%, #111827 100%);
+  color: #f8fafc;
+}
+
+/* ---------- hero: make text readable ---------- */
+.shopHero{
+  position: relative;
+  isolation: isolate;
+}
+
+.shopHero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* светлая тема */
+html[data-theme="light"] .shopHero::before{
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.26) 42%,
+    rgba(255,255,255,.08) 100%
+  );
+}
+
+/* тёмная тема */
+html[data-theme="dark"] .shopHero::before{
+  background: linear-gradient(
+    90deg,
+    rgba(11,18,32,.58) 0%,
+    rgba(11,18,32,.26) 42%,
+    rgba(11,18,32,.12) 100%
+  );
+}
+
+.shopHero__inner,
+.shopHero__content{
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="light"] .shopHero__title{
+  color: #1f2937;
+  text-shadow: 0 2px 18px rgba(255,255,255,.35);
+}
+
+html[data-theme="light"] .shopHero__text{
+  color: rgba(31,41,55,.86);
+}
+
+html[data-theme="dark"] .shopHero__title{
+  color: #f8fafc;
+  text-shadow: 0 8px 28px rgba(0,0,0,.34);
+}
+
+html[data-theme="dark"] .shopHero__text{
+  color: rgba(255,255,255,.84);
+  text-shadow: 0 4px 16px rgba(0,0,0,.22);
+}
+
+html[data-theme="dark"] .shopHero__eyebrow{
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.16);
+  color: #8cf0e4;
+}
+
+/* ---------- hero CTA ---------- */
+.shopHero__button{
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+}
+
+.shopHero__button:hover{
+  filter: brightness(1.04);
+}
+
+/* ---------- promo bar: orange-pink brand ---------- */
+.shopPromo{
+  background: linear-gradient(135deg, var(--brand-a-1), var(--brand-a-2) 55%, var(--brand-a-3));
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.shopPromo__title{
+  color: #fff;
+}
+
+.shopPromo__text{
+  color: rgba(255,255,255,.92);
+}
+
+.shopPromo__link{
+  background: rgba(255,255,255,.92);
+  color: #d94f74;
+  border: 1px solid rgba(255,255,255,.5);
+}
+
+.shopPromo__link:hover{
+  background: #fff;
+}
+
+/* ---------- info card ---------- */
+html[data-theme="dark"] .shopInfoCard,
+html[data-theme="dark"] .shopHow,
+html[data-theme="dark"] .shopHowTo,
+html[data-theme="dark"] .shopBlock{
+  background: #374151;
+  border: 1px solid rgba(255,255,255,.08);
+  color: #f8fafc;
+}
+
+/* ---------- breadcrumbs / toolbar / labels ---------- */
+.shopBreadcrumbs,
+.shopToolbar__results{
+  font-weight: 600;
+}
+
+html[data-theme="light"] .shopBreadcrumbs,
+html[data-theme="light"] .shopToolbar__results{
+  color: #6b7280;
+}
+
+html[data-theme="dark"] .shopBreadcrumbs,
+html[data-theme="dark"] .shopToolbar__results{
+  color: rgba(255,255,255,.72);
+}
+
+html[data-theme="dark"] .shopBreadcrumbs a{
+  color: rgba(255,255,255,.84);
+}
+
+/* ---------- sidebar FIX: real class is shopSidebar__card ---------- */
+html[data-theme="dark"] .shopSidebar__card{
+  background: rgba(17,24,39,.88);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] .shopSidebar__title{
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .shopSidebar__link{
+  color: rgba(255,255,255,.72);
+}
+
+html[data-theme="dark"] .shopSidebar__link:hover{
+  background: rgba(62,199,183,.12);
+  color: #ffffff;
+}
+
+/* FIX: active class is is-active */
+html[data-theme="dark"] .shopSidebar__link.is-active{
+  background: linear-gradient(135deg, rgba(62,199,183,.18), rgba(255,79,163,.18));
+  color: #ffffff;
+}
+
+html[data-theme="light"] .shopSidebar__card{
+  background: rgba(255,255,255,.84);
+}
+
+html[data-theme="light"] .shopSidebar__title{
+  color: #1f2937;
+}
+
+html[data-theme="light"] .shopSidebar__link{
+  color: #6b7280;
+}
+
+html[data-theme="light"] .shopSidebar__link.is-active{
+  background: linear-gradient(135deg, rgba(255,138,76,.12), rgba(255,79,163,.10));
+  color: #111827;
+}
+
+/* ---------- select ---------- */
+.shopToolbar__select{
+  font-weight: 600;
+}
+
+html[data-theme="light"] .shopToolbar__select{
+  background: #fff;
+  color: #111827;
+  border-color: rgba(0,0,0,.10);
+}
+
+html[data-theme="dark"] .shopToolbar__select{
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+html[data-theme="dark"] .shopToolbar__select:focus,
+html[data-theme="light"] .shopToolbar__select:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(62,199,183,.18);
+}
+
+/* ---------- cards ---------- */
+html[data-theme="light"] .shopCard{
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+html[data-theme="dark"] .shopCard{
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+}
+
+html[data-theme="dark"] .shopCard__imageWrap{
+  background: linear-gradient(180deg, #f8fbfc, #f8f2f7);
+}
+
+html[data-theme="light"] .shopCard__title{
+  color: #111827;
+}
+
+html[data-theme="dark"] .shopCard__title{
+  color: #f8fafc;
+}
+
+html[data-theme="light"] .shopCard__price{
+  color: var(--primary-2);
+}
+
+html[data-theme="dark"] .shopCard__price{
+  color: #5eead4;
+}
+
+html[data-theme="light"] .shopCard__oldPrice{
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .shopCard__oldPrice{
+  color: rgba(255,255,255,.46);
+}
+
+/* ---------- product buttons ---------- */
+.shopCard__btn{
+  font-size: 14px;
+}
+
+.shopCard__btn--primary{
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border: 0;
+}
+
+.shopCard__btn--primary:hover{
+  filter: brightness(1.05);
+}
+
+.shopCard__btn--ghost{
+  font-weight: 800;
+}
+
+html[data-theme="light"] .shopCard__btn--ghost{
+  background: #fff;
+  color: #111827;
+  border: 1px solid rgba(0,0,0,.12);
+}
+
+html[data-theme="dark"] .shopCard__btn--ghost{
+  background: rgba(255,255,255,.06);
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+html[data-theme="dark"] .shopCard__btn--ghost:hover{
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+/* ---------- if some text still fades ---------- */
+html[data-theme="light"] .shopCatalog h1,
+html[data-theme="light"] .shopCatalog h2,
+html[data-theme="light"] .shopCatalog h3,
+html[data-theme="light"] .shopCatalog p,
+html[data-theme="light"] .shopCatalog span,
+html[data-theme="light"] .shopCatalog strong{
+  color: inherit;
+}
+
+html[data-theme="dark"] .shopCatalog h1,
+html[data-theme="dark"] .shopCatalog h2,
+html[data-theme="dark"] .shopCatalog h3{
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .shopCatalog p,
+html[data-theme="dark"] .shopCatalog span,
+html[data-theme="dark"] .shopCatalog strong{
+  color: inherit;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px){
+  .shopHero__title{
+    font-size: clamp(30px, 8vw, 44px);
+  }
+
+  .shopPromo__inner{
+    gap: 14px;
   }
 }

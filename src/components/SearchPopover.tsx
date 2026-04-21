@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { endpoints } from "../api/endpoints";
-import type { SearchLogIn, SearchLogOut, SuggestItem, SuggestResponse } from "../api/types";
+import type {
+  SearchLogIn,
+  SearchLogOut,
+  SuggestItem,
+  SuggestResponse,
+} from "../api/types";
 import { buildSearchIndex } from "../search/searchIndex";
 import { createFuse, searchDocs } from "../search/searchEngine";
 
@@ -10,7 +15,7 @@ type MaybeAxios<T> = T | { data: T };
 type RecentItem = { q: string; ts: number };
 
 const RECENT_KEY = "search_recent_v2";
-const RECENT_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 дней
+const RECENT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const RECENT_MAX = 8;
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -100,10 +105,10 @@ function pushRecent(q: string): void {
     prev = [];
   }
 
-  const next: RecentItem[] = [{ q: s, ts: now }, ...prev.filter((x) => x.q.toLowerCase() !== s.toLowerCase())].slice(
-    0,
-    RECENT_MAX
-  );
+  const next: RecentItem[] = [
+    { q: s, ts: now },
+    ...prev.filter((x) => x.q.toLowerCase() !== s.toLowerCase()),
+  ].slice(0, RECENT_MAX);
 
   localStorage.setItem(RECENT_KEY, JSON.stringify(next));
 }
@@ -121,25 +126,21 @@ function getSessionId(): string {
   return id;
 }
 
-// 1) вычищаем ?q=..., хвосты, двойные //
 function prettyRoute(rawRoute: string): string {
   const [path] = (rawRoute || "").split("?");
   const clean = path.replace(/\/+$/, "");
   return clean || "/";
 }
 
-// 2) FIX: если что-то ведёт на несуществующий роут — мапим на реальный
 function normalizeRoute(route: string): string {
   const r = route || "/";
-  // 🔥 ТУТ твой главный фикс 404:
-  // если в подсказках/индексе есть /recommendations — а страницы нет,
-  // ведём на реальный раздел (например /herbs или /about или /blog).
   if (r.startsWith("/recommendations")) return "/herbs";
+  if (r.startsWith("/rehabilitation")) return "/herbs";
   return r;
 }
 
 function prettyCrumbs(route: string, badge?: string): string {
-  const base = "LebedI";
+  const base = "ALLSANUM";
   const p = prettyRoute(route);
   if (badge) return `${base} › ${badge} › ${p}`;
   return `${base} › ${p}`;
@@ -147,18 +148,22 @@ function prettyCrumbs(route: string, badge?: string): string {
 
 type Row =
   | { kind: "header"; title: string; rightAction?: "clear" }
-  | { kind: "quick"; title: string } // недавнее/популярное → подставляет в инпут
+  | { kind: "quick"; title: string }
   | { kind: "item"; item: SuggestItem; badge?: string; snippet?: string };
 
 type Props = {
   open: boolean;
   onClose: () => void;
   lang: Lang;
-  /** если у тебя реально есть /search page */
   hasSearchPage?: boolean;
 };
 
-export default function SearchPopover({ open, onClose, lang, hasSearchPage = false }: Props) {
+export default function SearchPopover({
+  open,
+  onClose,
+  lang,
+  hasSearchPage = false,
+}: Props) {
   const navigate = useNavigate();
   const popRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -169,11 +174,9 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
   const [loading, setLoading] = useState<boolean>(false);
   const [activeIndex, setActiveIndex] = useState<number>(-1);
 
-  // fulltext (Fuse)
   const fuse = useMemo(() => createFuse(buildSearchIndex()), []);
   const fulltextHits = useMemo(() => searchDocs(fuse, q, 10), [fuse, q]);
 
-  // on open: refresh recent + focus
   useEffect(() => {
     if (!open) return;
     setRecent(loadRecent());
@@ -181,7 +184,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
     return () => clearTimeout(t);
   }, [open]);
 
-  // outside click close
   useEffect(() => {
     if (!open) return;
 
@@ -195,7 +197,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
     return () => document.removeEventListener("mousedown", onDown);
   }, [open, onClose]);
 
-  // esc close
   useEffect(() => {
     if (!open) return;
 
@@ -207,7 +208,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  // backend suggest debounce (можно оставить — но мы используем его как “trending/quick”)
   useEffect(() => {
     if (!open) return;
 
@@ -234,23 +234,24 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
     const hasQ = normalize(q).length > 0;
 
     const trending = data?.trending ?? [];
-    const tFound = lang === "ua" ? "Знайдено на сайті" : "Найдено на сайте";
-    const tRecent = lang === "ua" ? "Останні" : "Недавние";
-    const tPopular = lang === "ua" ? "Популярне" : "Популярное";
-    const tEmpty = lang === "ua" ? "Нічого не знайдено" : "Ничего не найдено";
+    const isUa = lang === "ua";
+    const isRu = lang === "ru";
+
+    const tFound = isUa ? "Знайдено на сайті" : isRu ? "Найдено на сайте" : "Found on the site";
+    const tRecent = isUa ? "Останні" : isRu ? "Недавние" : "Recent";
+    const tPopular = isUa ? "Популярне" : isRu ? "Популярное" : "Popular";
+    const tEmpty = isUa ? "Нічого не знайдено" : isRu ? "Ничего не найдено" : "Nothing found";
 
     if (!hasQ) {
       if (recent.length) out.push({ kind: "header", title: tRecent, rightAction: "clear" });
       recent.forEach((rq) => out.push({ kind: "quick", title: rq }));
 
-      // популярное тоже как quick (не навигация!)
       if (trending.length) out.push({ kind: "header", title: `🔥 ${tPopular}` });
       trending.slice(0, 6).forEach((t) => out.push({ kind: "quick", title: t.title }));
 
       return out.slice(0, 24);
     }
 
-    // has query: show fulltext results
     if (fulltextHits.length) {
       out.push({ kind: "header", title: tFound });
 
@@ -261,7 +262,7 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
           kind: "item",
           item: {
             title: h.doc.title,
-            route: hasSearchPage ? route : route, // навигация напрямую на страницу
+            route: hasSearchPage ? route : route,
             type: "page",
             score: 1 - h.score,
           },
@@ -285,14 +286,15 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
   function move(dir: 1 | -1) {
     if (!selectableIndexes.length) return;
     const pos = selectableIndexes.indexOf(activeIndex);
-    const nextPos = pos === -1 ? 0 : (pos + dir + selectableIndexes.length) % selectableIndexes.length;
+    const nextPos =
+      pos === -1 ? 0 : (pos + dir + selectableIndexes.length) % selectableIndexes.length;
     setActiveIndex(selectableIndexes[nextPos]);
   }
 
   async function logAndGo(routeRaw: string, titleForLog: string) {
     const route = normalizeRoute(routeRaw);
-
     const queryToLog = normalize(q) ? q : titleForLog;
+
     if (normalize(queryToLog)) {
       pushRecent(queryToLog);
       setRecent(loadRecent());
@@ -310,7 +312,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
       const out = pickData<SearchLogOut>(res);
       void out;
     } catch (e) {
-      // лог — не критично
       console.error(e);
     }
 
@@ -331,7 +332,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
       const row = rows[activeIndex];
       if (!row) return;
 
-      // quick: подставляем запрос и остаёмся в поповере
       if (row.kind === "quick") {
         setQ(row.title);
         setActiveIndex(-1);
@@ -359,7 +359,9 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={onInputKeyDown}
-          placeholder={lang === "ua" ? "Пошук…" : "Поиск…"}
+          placeholder={
+            lang === "ua" ? "Пошук…" : lang === "ru" ? "Поиск…" : "Search…"
+          }
           className="searchInput"
           autoComplete="off"
         />
@@ -372,10 +374,14 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
         {loading
           ? lang === "ua"
             ? "Шукаю…"
-            : "Ищу…"
+            : lang === "ru"
+            ? "Ищу…"
+            : "Searching…"
           : lang === "ua"
           ? "Наприклад: “масаж”, “біль у плечі”, “вправи”"
-          : "Например: “массаж”, “боль в плече”, “упражнения”"}
+          : lang === "ru"
+          ? "Например: “массаж”, “боль в плече”, “упражнения”"
+          : "For example: “massage”, “shoulder pain”, “exercises”"}
       </div>
 
       <div className="searchPopover__list" role="listbox">
@@ -394,7 +400,11 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
                       setRecent([]);
                     }}
                   >
-                    {lang === "ua" ? "Очистити історію" : "Очистить историю"}
+                    {lang === "ua"
+                      ? "Очистити історію"
+                      : lang === "ru"
+                      ? "Очистить историю"
+                      : "Clear history"}
                   </button>
                 )}
               </div>
@@ -403,7 +413,6 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
 
           const isActive = idx === activeIndex;
 
-          // quick row
           if (r.kind === "quick") {
             return (
               <button
@@ -421,14 +430,21 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
               >
                 <div className="searchPopover__itemMain">
                   <div className="searchPopover__itemTitle">{highlight(r.title, q)}</div>
-                  <div className="searchPopover__itemRoute">{lang === "ua" ? "Швидкий запит" : "Быстрый запрос"}</div>
+                  <div className="searchPopover__itemRoute">
+                    {lang === "ua"
+                      ? "Швидкий запит"
+                      : lang === "ru"
+                      ? "Быстрый запрос"
+                      : "Quick query"}
+                  </div>
                 </div>
-                <span className="searchPopover__badge">{lang === "ua" ? "Швидко" : "Быстро"}</span>
+                <span className="searchPopover__badge">
+                  {lang === "ua" ? "Швидко" : lang === "ru" ? "Быстро" : "Quick"}
+                </span>
               </button>
             );
           }
 
-          // item row
           const route = normalizeRoute(r.item.route);
 
           return (
@@ -443,10 +459,10 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
             >
               <div className="searchPopover__itemMain">
                 <div className="searchPopover__itemTitle">{highlight(r.item.title, q)}</div>
-
                 <div className="searchPopover__itemRoute">{prettyCrumbs(route, r.badge)}</div>
-
-                {r.snippet && <div className="searchPopover__snippet">{highlight(r.snippet, q)}</div>}
+                {r.snippet && (
+                  <div className="searchPopover__snippet">{highlight(r.snippet, q)}</div>
+                )}
               </div>
 
               {r.badge && <span className="searchPopover__badge">{r.badge}</span>}
@@ -456,7 +472,8 @@ export default function SearchPopover({ open, onClose, lang, hasSearchPage = fal
       </div>
 
       <div className="searchPopover__footer">
-        <span className="searchPopover__kbd">↑↓</span> · <span className="searchPopover__kbd">Enter</span> ·{" "}
+        <span className="searchPopover__kbd">↑↓</span> ·{" "}
+        <span className="searchPopover__kbd">Enter</span> ·{" "}
         <span className="searchPopover__kbd">Esc</span>
       </div>
     </div>

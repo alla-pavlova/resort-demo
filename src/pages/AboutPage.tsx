@@ -9,109 +9,154 @@ export default function AboutPage() {
     <PageFrame>
       <PageHero
         title="Про нас"
-        subtitle="LebedI — простір відновлення тіла і нервової системи."
+        subtitle="Сучасний підхід до відновлення тіла, руху та внутрішнього балансу"
         image="/hero/yoga1.jpg"
       />
 
       <main className="container">
         <div className="pageTop">
           <div>
-            <h1 className="pageTitle">Про нас</h1>
-            <p className="pageLead">
-              Ми з @Сергієм Сокуренко практикуючі вісцерологи з великим досвідом.
-              Але наша головна особливість не у кількості технік.
-              Наша особливість у чесності.
-              Усі методи, які ми рекомендуємо клієнтам, регулярно застосовуємо на собі.
-              Усі протоколи харчування, відновлення, тілесної роботи прожиті нами особисто.
-              Ми не передаємо знання «за книжкою». Ми передаємо те, що працює. 
-              І при цьому важливо розуміти:
-              вісцеральний масаж – це потужний інструмент.
-              Але здоров'я неможливе без участі самої людини.
-              Тому ми супроводжуємо процес відновлення:
-              •	даємо рекомендації щодо харчування,
-              •	способу життя,
-              •	рухової активності,
-              •	самомасажу та дихальним практикам.
-              Це система.
-              Це спільна робота.
-              Це відповідальність та результат.
-              Тому що справжнє здоров'я починається не з пігулок.
-              Воно починається із живота.
+            <h1 className="pageTitle">Про підхід</h1>
 
-              Тіло — це не просто оболонка, а складна система, що відображає наші емоції, стреси та радості.
-              Йогатерапія — це не про гнучкість, а про глибоке розуміння себе, зцілення та відновлення.
-              Ми віримо, що кожен може знайти свій шлях до гармонії та здоров’я через уважність до тіла та його потреб.
-              
+            <p className="pageLead">
+              Це простір, де тіло розглядається як система, а не набір окремих симптомів.
+              Робота будується через рух, дихання та уважне ставлення до стану людини.
+            </p>
+
+            <p className="muted" style={{ marginTop: 12 }}>
+              Основна ідея — не “виправити” тіло силою, а допомогти йому повернути природну
+              рівновагу. Без перевантаження, без агресивних методів, без культу “через біль”.
+            </p>
+
+            <p className="muted" style={{ marginTop: 12 }}>
+              Практики поєднують роботу з м’язами, фасціями, диханням і нервовою системою.
+              Це дозволяє зменшити напругу, покращити рухливість і поступово відновити ресурс тіла.
+            </p>
+
+            <p className="muted" style={{ marginTop: 12 }}>
+              Важлива частина процесу — участь самої людини.
+              Результат формується не лише на сеансі, а й у повсякденному житті:
+              через рух, звички та увагу до свого стану.
             </p>
           </div>
 
           <div className="section__actions">
-            <a className="btn btn--primary" href={viberLinks.group} target="_blank" rel="noreferrer">
-              Запис у Viber
+            <a
+              className="btn btn--primary"
+              href={viberLinks.group}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Записатися у Viber
             </a>
+
             <CallButton phone={phones.iryna} className="btn" label="Call" />
           </div>
 
           <div className="pageTop__actions">
-            <Link className="btn btn--primary" to="/#about">
+            <Link className="btn" to="/#about">
               На головну →
             </Link>
           </div>
         </div>
 
+        {/* БЛОК Філософія */}
         <section className="section">
-          <h2>Наші погляди</h2>
-          <p>
-            Іноді життя просить не обережності, а сміливості — вийти зі сталого порядку,
-            перестати виправдовуватися чи віком чи вагою, перестати боятися програти
-            і, зрештою, наважитися грати по-крупному.
-            Адже найнебезпечніше — не ризик,
-            а прожити все за інструкцією,
-            так і не відчути, як серце тихо просить змін.
+          <h2></h2>
+
+          <p className="muted">
+            Тіло — це не просто фізична форма. Це відображення способу життя,
+            навантаження, рівня стресу і навіть мислення.
+          </p>
+
+          <p className="muted">
+            Відновлення починається не з інтенсивності, а з уваги.
+            Коли з’являється контакт із тілом — з’являється і можливість змін.
           </p>
         </section>
 
+        {/* БЛОК ПОДХОДА */}
         <section className="section section--alt">
-          <h2>Сертифікати та досвід</h2>
+          <h2>Як будується робота</h2>
+
+          <div className="grid" style={{ gap: 16 }}>
+            <div className="card" style={{ padding: 16 }}>
+              <h3>01. Оцінка стану</h3>
+              <p className="muted">
+                Враховується рухливість, напруга, асиметрії та загальний стан тіла.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: 16 }}>
+              <h3>02. Індивідуальний підхід</h3>
+              <p className="muted">
+                Немає універсальних рішень — робота адаптується під конкретний запит і стан.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: 16 }}>
+              <h3>03. Поступове відновлення</h3>
+              <p className="muted">
+                Без різких навантажень — тіло повертає ресурс крок за кроком.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: 16 }}>
+              <h3>04. Система</h3>
+              <p className="muted">
+                Поєднання практик, рекомендацій і самостійної роботи дає стабільний результат.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* СЕРТИФИКАТЫ */}
+        <section className="section">
+          <h2>Досвід та навчання</h2>
           <p className="muted">
-            Професійне навчання та постійне вдосконалення практик.
+            Постійне вдосконалення практик і навчання сучасним підходам до роботи з тілом.
           </p>
 
           <div className="certGrid">
             <a
-              href="/certificates/iryna-sajes.png"
+              href="/certificates/i-sajes.png"
               target="_blank"
               rel="noreferrer"
               className="certCard"
             >
-              <img src="/certificates/iryna-sajes.png" alt="Ірина Лебедь — SAJES Level 1" />
+              <img src="/certificates/i-sajes.png" alt="certificate" />
               <div className="certCard__caption">
-                Ірина Лебедь — SAJES Method Level 1 (Facial Massage)
+                "SAJES Basic Practice"
               </div>
             </a>
+
             <a
-              href="/certificates/iryna-sert.png"
+              href="/certificates/i-sert.png"
               target="_blank"
               rel="noreferrer"
               className="certCard"
             >
-              <img src="/certificates/iryna-sert.png" alt="Ірина Лебедь — SAJES Level 1" />
+              <img src="/certificates/i-sert.png" alt="certificate" />
               <div className="certCard__caption">
-                Ірина Лебедь — Yoga Science and Research (Breathwork Therapist)
+                "Yoga Therapy for Back Pain"
               </div>
             </a>
+
             <a
-              href="/certificates/serhii-sajes.png"
+              href="/certificates/s-sajes.png"
               target="_blank"
               rel="noreferrer"
               className="certCard"
             >
-              <img src="/certificates/serhii-sajes.png" alt="Сергій Сокуренко — SAJES Level 2" />
+              <img src="/certificates/s-sajes.png" alt="certificate" />
               <div className="certCard__caption">
-                Сергій Сокуренко — SAJES Method Level 2 (Facial Massage)
+                "Advanced Practice"
               </div>
             </a>
-               <Link className="btn" to="/#massage">
+          </div>
+
+          <div className="section__actions" style={{ marginTop: 16 }}>
+            <Link className="btn" to="/#massage">
               ← На головну
             </Link>
           </div>

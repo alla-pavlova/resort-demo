@@ -1,26 +1,28 @@
 
-@import "./tokens.css";
+@import "./auth.css";
 @import "./base.css";
 @import "./components.css";
-@import "./sideMenu.css";
-@import "./header.css";
 @import "./footer.css";
-@import "./auth.css";
+@import "./header.css";
 @import "./hero.css";
 @import "./overlays.css";
-@import "./start.css";
 @import "./shop.css";
+@import "./sideMenu.css";
+@import "./start.css";
+@import "./tokens.css";
 
 /* pages */
-@import "./pages/account.css";
-@import "./pages/health-cards.css";
-@import "./pages/pageFrame.css";
-@import "./pages/massage.css";
-@import "./pages/global.css";
-@import "./pages/blog.css";
-@import "./pages/reviews.css";
 @import "./pages/about.css";
+@import "./pages/account.css";
+@import "./pages/blog.css";
+@import "./pages/cart.css";
+@import "./pages/global.css";
+@import "./pages/health-cards.css";
 @import "./pages/herbs.css";
+@import "./pages/home.css";
+@import "./pages/massage.css";
+@import "./pages/pageFrame.css";
+@import "./pages/reviews.css";
 @import "./pages/schedule.css";
-@import "./pages/training.css";
 @import "./pages/searchPopover.css";
+@import "./pages/training.css";

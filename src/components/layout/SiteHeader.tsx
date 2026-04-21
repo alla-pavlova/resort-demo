@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../hooks/useTheme";
 
 import logo from "../../assets/logo.png";
 import Popover, { type AnchorRect } from "../ui/Popover";
@@ -20,24 +21,27 @@ type Props = {
 };
 
 type ViberLinks = {
-  iryna: string;
-  serhii: string;
+  admin: string;
+  owner: string;
   group: string;
 };
 
-export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
+export default function SiteHeader({ brandName = "ALLSANUM", onStart }: Props) {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [startOpen, setStartOpen] = useState(false);
   const [anchorRect, setAnchorRect] = useState<AnchorRect | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const navigate = useNavigate();
   const me = useMe();
   const { t, i18n } = useTranslation();
-  const { items, totalCount } = useCart();
+  const currentLang: "uk" | "ru" | "en" =
+    i18n.language === "ru" ? "ru" : i18n.language === "en" ? "en" : "uk";
 
+  const { items, totalCount } = useCart();
   const cartCount = typeof totalCount === "number" ? totalCount : items.length;
 
   const OPEN_COUNT_KEY = "search_open_count_v1";
@@ -45,8 +49,8 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
   const RECENT_KEY = "search_recent_v2";
 
   const viber: ViberLinks = {
-    iryna: "https://viber.com",
-    serhii: "https://viber.com",
+    admin: "https://viber.com",
+    owner: "https://viber.com",
     group: "https://viber.com",
   };
 
@@ -146,27 +150,23 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
     <>
       <header className={`header ${scrolled ? "header--solid" : ""}`}>
         <div className="header__inner">
-        <Link
-          className="brand"
-          to="/"
-          onClick={closeAll}
-          aria-label="На головну"
-        >
-          <span className="brandLogo">
+          <Link
+            className="brand brand--activcoreLike"
+            to="/"
+            onClick={closeAll}
+            aria-label="На головну"
+          >
             <img
               src={logo}
-              alt="LebedI"
-              className="brandLogo__img"
+              alt={brandName}
+              className="brand__logoMark"
             />
 
-            <span className="brandName">
-              {brandName.slice(0, -1)}
-              <span className="brandAccent">
-                {brandName.slice(-1)}
-              </span>
+            <span className="brand__textBlock">
+              <span className="brand__title">{brandName}</span>
+              <span className="brand__sub">REHABILITATION</span>
             </span>
-          </span>
-        </Link>
+          </Link>
 
           <nav className="nav nav--desktop" aria-label="Навігація">
             <button
@@ -250,9 +250,17 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
                 <IconUser />
               </button>
             </div>
-
             <button
-              className="burger"
+              className="iconBtn themeBtn"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Світла тема" : "Темна тема"}
+              title={theme === "dark" ? "Світла тема" : "Темна тема"}
+            >
+              {theme === "dark" ? <IconSun /> : <IconMoon />}
+            </button>
+            <button
+              className="burger burger--withLabel"
               type="button"
               aria-label="Відкрити меню"
               aria-expanded={menuOpen}
@@ -262,9 +270,15 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
                 setStartOpen(false);
               }}
             >
-              <span />
-              <span />
-              <span />
+            <button className="burger burger--withLabel">
+              <span className="burger__label">MENU</span>
+            </button>
+
+              <span className="burger__lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
@@ -272,7 +286,7 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
         <SearchPopover
           open={isSearchOpen}
           onClose={() => setIsSearchOpen(false)}
-          lang={i18n.language === "ru" ? "ru" : "ua"}
+          lang={currentLang === "ru" ? "ru" : "ua"}
         />
       </header>
 
@@ -291,8 +305,9 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
         onChangeLanguage={(lang: "uk" | "ru" | "en") => {
           void i18n.changeLanguage(lang);
         }}
-        viberUrl={viber.iryna}
+        viberUrl={viber.admin}
       />
+
       <Popover
         open={openMenu === "massage"}
         onClose={closePopover}
@@ -321,7 +336,7 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
             <div className="mega__sideTitle">Швидкий запис</div>
             <a
               className="btn btn--primary"
-              href={viber.iryna}
+              href={viber.admin}
               target="_blank"
               rel="noreferrer"
             >
@@ -369,7 +384,6 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
         </div>
       </Popover>
 
-
       <Popover
         open={openMenu === "collections"}
         onClose={closePopover}
@@ -377,13 +391,12 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
       >
         <div className="mega__grid">
           <div className="mega__col">
-
             <div className="mega__title">Добірки</div>
 
             <Link className="mega__item" to="/herbs" onClick={closeAll}>
               <div className="mega__itemTitle">Авторські добірки</div>
               <div className="mega__itemDesc">
-                Трав’яні збори та індивідуальний підбір
+                Авторські вправи та індивідуальний підбір
               </div>
             </Link>
 
@@ -400,11 +413,10 @@ export default function SiteHeader({ brandName = "LebedI", onStart }: Props) {
                 Доставка, самовивіз, консультація
               </div>
             </Link>
-
           </div>
         </div>
       </Popover>
-
+      
       <Modal
         open={startOpen}
         onClose={() => setStartOpen(false)}
@@ -479,6 +491,27 @@ function IconCart() {
       <path
         d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
         fill="currentColor"
+      />
+    </svg>
+  );
+}
+function IconSun() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 2v2.5M12 19.5V22M22 12h-2.5M4.5 12H2M19.07 4.93l-1.77 1.77M6.7 17.3l-1.77 1.77M19.07 19.07l-1.77-1.77M6.7 6.7 4.93 4.93" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconMoon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -148,21 +148,38 @@
   transform: translateX(2px);
 }
 .blogBack{
-  margin-top: 36px;
-  padding-top: 20px;
-  border-top: 1px solid var(--stroke);
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
 
 .blogBack__link{
-  text-decoration:none;
-  font-weight:800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 800;
   color: var(--primary);
-  transition: opacity .15s ease, transform .15s ease;
+  transition: opacity .15s ease, transform .15s ease, color .15s ease;
 }
 
 .blogBack__link:hover{
-  opacity:.85;
+  opacity: .92;
   transform: translateX(-2px);
+  text-decoration: underline;
+}
+
+/* dark theme */
+html[data-theme="dark"] .blogBack{
+  border-top: 1px solid var(--stroke);
+}
+
+html[data-theme="dark"] .blogBack__link{
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .blogBack__link:hover{
+  color: #ffffff;
 }
 
 @media (max-width: 520px){
@@ -183,4 +200,54 @@
 .pageTop__actions{
   display:flex;
   gap: 10px;
+}
+
+html[data-theme="dark"] .blogPage,
+html[data-theme="dark"] .articlePage,
+html[data-theme="dark"] .blogWrap{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .blogCard,
+html[data-theme="dark"] .articleCard,
+html[data-theme="dark"] .blogArticle,
+html[data-theme="dark"] .articleBox,
+html[data-theme="dark"] .blogPost{
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="dark"] .blogCard__title,
+html[data-theme="dark"] .blogPost__title,
+html[data-theme="dark"] .articleTitle,
+html[data-theme="dark"] .blogTitle,
+html[data-theme="dark"] .pageTitle{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .blogCard__text,
+html[data-theme="dark"] .blogPost__excerpt,
+html[data-theme="dark"] .articleLead,
+html[data-theme="dark"] .pageLead{
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .blogCard__meta,
+html[data-theme="dark"] .blogMeta,
+html[data-theme="dark"] .articleMeta{
+  color: var(--ink-muted);
+}
+/* dark theme */
+html[data-theme="dark"] .blogBack{
+  border-top: 1px solid var(--stroke);
+}
+
+html[data-theme="dark"] .blogBack__link{
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .blogBack__link:hover{
+  color: #ffffff;
 }

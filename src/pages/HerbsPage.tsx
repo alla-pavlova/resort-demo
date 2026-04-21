@@ -11,196 +11,292 @@ export default function HerbsPage() {
   const items = useMemo(() => herbBlends, []);
 
   return (
-   <PageFrame>
-    <div className="page">
-      <PageHero
-        title="Фітозбори"
-        subtitle="Авторські фітозбори — чисті склади, зрозумілі протоколи, м’яка підтримка."
-        image="/hero/herbs.jpg"
-        viberLink={viberLinks.iryna}
-        secondaryTo="/#herbs"
-        secondaryText="← На головну"
-      />
+    <PageFrame>
+      <div className="page">
+        <PageHero
+          title="Реабілітація"
+          subtitle="Відновлення через рух, контроль тіла та підвісну терапію."
+          image="/hero/rehabilitation.jpg"
+          viberLink={viberLinks.iryna}
+          secondaryTo="/#rehabilitation"
+          secondaryText="← На головну"
+        />
 
-      <main className="container">
-        <section className="section">
-          <div className="section__actions" style={{ justifyContent: "flex-end" }}>
-            <a className="btn btn--primary" href={viberLinks.iryna} target="_blank" rel="noreferrer">
-              Консультація у Viber
-            </a>
-          </div>
-
-          <div className="herbsTop">
-            <h2 className="herbsTitle">Фітозбори</h2>
-            <p className="muted herbsLead">
-              Підбір — індивідуальний. На сторінці — базові описи, щоб було зрозуміло “що для чого”.
-            </p>
-          </div>
-
-          <div className="herbGrid">
-            {items.map((b) => (
-              <button
-                key={b.slug}
-                className="herbCard"
-                type="button"
-                onClick={() => setActive(b)}
+        <main className="container">
+          <section className="section">
+            <div className="section__actions" style={{ justifyContent: "flex-end" }}>
+              <a
+                className="btn btn--primary"
+                href={viberLinks.iryna}
+                target="_blank"
+                rel="noreferrer"
               >
-                <div className="herbCard__media">
-                  <img className="herbCard__img" src={b.image} alt={b.title} loading="lazy" />
-                  <div className="herbCard__badges">
-                    {b.isAuthor && <span className="badgePill badgePill--hot">Авторський</span>}
-                    {b.tags.slice(0, 2).map((t) => (
-                      <span key={t} className="badgePill">{t}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="herbCard__body">
-                  <div className="herbCard__name">{b.title}</div>
-                  <div className="herbCard__sub muted">{b.subtitle}</div>
-                </div>
-
-                <div className="herbCard__foot">
-                  <span className="linkLike">Детальніше →</span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-        <section id="order" className="section"></section>
-
-        <section className="section chooseBlock">
-          <div className="chooseBlock__box">
-            <h3>🌿 Як обрати збір?</h3>
-
-            <div className="chooseGrid">
-              <div>
-                <strong>🍃 Якщо є здуття, важкість, газоутворення</strong>
-                <p className="muted">«П’ятерчатка» або «Гастронорм»</p>
-              </div>
-
-              <div>
-                <strong>🍃 Якщо гастрит / печія / ерозивні стани, чутлива слизова</strong>
-                <p className="muted">«Гастронорм»</p>
-              </div>
-
-              <div>
-                <strong>🍃 Якщо є проблеми з жовчю, печінкою, спазми жовчних протоків</strong>
-                <p className="muted">«Карпатський» + (за потреби) «Алфей»</p>
-              </div>
-
-              <div>
-                <strong>🍃 Для глибшого очищення та підтримки травлення</strong>
-                <p className="muted">«Алфей»</p>
-              </div>
-
-              <div>
-                <strong>🍃 При інсулінорезистентності, коливаннях цукру, тязі до солодкого</strong>
-                <p className="muted">«Галеча»</p>
-              </div>
-            </div>
-
-            <div className="section__actions" style={{ marginTop: 16 }}>
-              <a className="btn btn--primary" href={viberLinks.iryna} target="_blank" rel="noreferrer">
-                Отримати персональну рекомендацію
+                Консультація у Viber
               </a>
             </div>
-          </div>
-        </section>
-        {/* Drawer / panel */}
-        {active && (
-          <div className="herbPanelWrap" role="dialog" aria-modal="true">
-            <div className="herbPanelOverlay" onClick={() => setActive(null)} />
-            <div className="herbPanel">
-              <div className="herbPanel__head">
-                <div>
-                  <div className="herbPanel__title">{active.title}</div>
-                  <div className="muted">{active.subtitle}</div>
-                </div>
-                <button className="iconBtn" onClick={() => setActive(null)} aria-label="Close">
-                  ✕
+
+            <div className="herbsTop">
+              <h2 className="herbsTitle">Напрями реабілітації</h2>
+              <p className="muted rehabilitationLead">
+                На сторінці зібрані основні формати роботи з тілом: від розвантаження
+                хребта і суглобів до відновлення мобільності, стабільності та контролю
+                руху.
+              </p>
+            </div>
+
+            <div className="rehabilitationGrid">
+              {items.map((b) => (
+                <button
+                  key={b.slug}
+                  className="rehabilitationCard"
+                  type="button"
+                  onClick={() => setActive(b)}
+                >
+                  <div className="rehabilitationCard__media">
+                    <img
+                      className="rehabilitationCard__img"
+                      src={b.image}
+                      alt={b.title}
+                      loading="lazy"
+                    />
+                    <div className="rehabilitationCard__badges">
+                      {b.isAuthor && (
+                        <span className="badgePill badgePill--hot">Індивідуальний підхід</span>
+                      )}
+                      {b.tags.slice(0, 2).map((t) => (
+                        <span key={t} className="badgePill">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rehabilitationCard__body">
+                    <div className="rehabilitationCard__name">{b.title}</div>
+                    <div className="rehabilitationCard__sub muted">{b.subtitle}</div>
+                  </div>
+
+                  <div className="rehabilitationCard__foot">
+                    <span className="linkLike">Детальніше →</span>
+                  </div>
                 </button>
+              ))}
+            </div>
+          </section>
+
+          <section id="order" className="section" />
+
+          <section className="section chooseBlock">
+            <div className="chooseBlock__box">
+              <h3>Як обрати напрям реабілітації?</h3>
+
+              <div className="chooseGrid">
+                <div>
+                  <strong>🔸 Якщо є біль у спині, шиї або попереку</strong>
+                  <p className="muted">
+                    Підійдуть формати з розвантаженням хребта, м’якою мобілізацією та
+                    стабілізацією.
+                  </p>
+                </div>
+
+                <div>
+                  <strong>🔸 Якщо є скутість, обмеження руху, “затиснене” тіло</strong>
+                  <p className="muted">
+                    Варто почати з мобілізаційних вправ і роботи у підвісній системі.
+                  </p>
+                </div>
+
+                <div>
+                  <strong>🔸 Якщо є відновлення після навантаження або травми</strong>
+                  <p className="muted">
+                    Підійде контрольований рух, поступове включення м’язів і безпечне
+                    повернення до активності.
+                  </p>
+                </div>
+
+                <div>
+                  <strong>🔸 Якщо є слабкість глибоких м’язів і нестабільність</strong>
+                  <p className="muted">
+                    Корисні вправи на стабілізацію, баланс і контроль положення тіла.
+                  </p>
+                </div>
+
+                <div>
+                  <strong>🔸 Якщо є хронічна напруга і втома</strong>
+                  <p className="muted">
+                    Допоможе антистрес-напрям: м’яка робота з тілом, диханням і
+                    розслабленням.
+                  </p>
+                </div>
               </div>
 
-              <div className="herbPanel__grid">
-                <div className="herbPanel__media">
-                  <img className="herbPanel__img" src={active.image} alt={active.title} />
-                  <div className="herbPanel__tags">
-                    {active.isAuthor && <span className="badgePill badgePill--hot">Авторський</span>}
-                    {active.tags.map((t) => (
-                      <span key={t} className="badgePill">{t}</span>
-                    ))}
+              <div className="section__actions" style={{ marginTop: 16 }}>
+                <a
+                  className="btn btn--primary"
+                  href={viberLinks.iryna}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Отримати персональну рекомендацію
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {active && (
+            <div className="herbPanelWrap" role="dialog" aria-modal="true">
+              <div className="herbPanelOverlay" onClick={() => setActive(null)} />
+              <div className="herbPanel">
+                <div className="herbPanel__head">
+                  <div>
+                    <div className="herbPanel__title">{active.title}</div>
+                    <div className="muted">{active.subtitle}</div>
                   </div>
+                  <button
+                    className="iconBtn"
+                    onClick={() => setActive(null)}
+                    aria-label="Close"
+                    type="button"
+                  >
+                    ✕
+                  </button>
                 </div>
-                <section className="section introHerbs">
-                  <h3>🌿 Важлива інформація</h3>
-                  <div className="introHerbs__text">
-                    <p>Подрібнені фітозбори мають значно більше переваг, ніж лише їх цільове призначення.</p>
 
-                    <ul>
-                      <li>Це чудове джерело клітковини, якої зазвичай бракує кишечнику. Велика кількість фруктів не гарантує достатньої норми клітковини, але може давати надлишок глюкози.</li>
-                      <li>Подрібнені трави, корені, насіння та ягоди містять природну гіркоту, що стимулює скорочення жовчного міхура та покращує відтік жовчі — природна підтримка печінки.</li>
-                      <li>Збори допомагають пригнічувати патогенну мікрофлору та підтримують корисну мікробіоту кишечника.</li>
-                      <li>Гіркі трави стимулюють вироблення соляної кислоти та ферментів — природна підтримка шлунка.</li>
-                      <li>Підшлункова залоза також позитивно реагує на гіркі рослинні компоненти.</li>
-                      <li>У подрібненому вигляді збори мають виражені сорбційні властивості.</li>
-                      <li>Оскільки збори не потребують обов’язкового заварювання окропом, значна частина вітамінів і мікроелементів зберігається.</li>
-                    </ul>
-
-                    <p>Наша родина регулярно приймає фітозбори у своєму раціоні, періодично їх міняємо. Дуже задоволені ефектом і насолоджуємось натуральністю цих природніх ліків та впевнена в їх якості. Кожен продукт ми тестуємо особисто перед тим, як запропонувати його вам.</p>
+                <div className="herbPanel__grid">
+                  <div className="herbPanel__media">
+                    <img className="herbPanel__img" src={active.image} alt={active.title} />
+                    <div className="herbPanel__tags">
+                      {active.isAuthor && (
+                        <span className="badgePill badgePill--hot">Індивідуальний підхід</span>
+                      )}
+                      {active.tags.map((t) => (
+                        <span key={t} className="badgePill">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </section>
-                <div className="herbPanel__content">
-                  <section className="miniBlock">
-                    <h3>Дія</h3>
-                    <ul className="bullets">
-                      {active.effect.map((x) => <li key={x}>{x}</li>)}
-                    </ul>
-                  </section>
 
-                  <section className="miniBlock">
-                    <h3>Опис</h3>
-                    {active.description.map((p, i) => (
-                      <p key={i} className="muted" style={{ marginTop: i ? 10 : 0 }}>
-                        {p}
+                  <section className="section introHerbs">
+                    <h3>Важлива інформація</h3>
+                    <div className="introHerbs__text">
+                      <p>
+                        Реабілітація — це не просто набір вправ, а системна робота з тілом,
+                        у якій важливі безпека, послідовність і правильне навантаження.
                       </p>
-                    ))}
-                  </section>
 
-                  <section className="miniBlock">
-                    <h3>Склад</h3>
-                    <div className="chips">
-                      {active.ingredients.map((x) => <span key={x} className="chip">{x}</span>)}
+                      <ul>
+                        <li>
+                          Підвісна терапія допомагає розвантажити хребет і суглоби та
+                          включити м’язи без перевантаження.
+                        </li>
+                        <li>
+                          Контрольовані рухи дозволяють поступово повернути мобільність,
+                          силу та стабільність.
+                        </li>
+                        <li>
+                          Робота будується індивідуально: з урахуванням болю, обмежень
+                          руху, рівня підготовки та цілей.
+                        </li>
+                        <li>
+                          М’який формат реабілітації підходить для профілактики, після
+                          навантаження, а також для відновлення після травм.
+                        </li>
+                        <li>
+                          Регулярні заняття допомагають зменшити напругу, повернути
+                          відчуття опори в тілі та покращити якість руху.
+                        </li>
+                        <li>
+                          Особлива увага приділяється глибоким м’язам, стабілізації та
+                          координації.
+                        </li>
+                        <li>
+                          Після заняття можуть бути надані рекомендації для домашньої
+                          практики та щоденного режиму руху.
+                        </li>
+                      </ul>
+
+                      <p>
+                        Кожен формат роботи ми розглядаємо не як “разову процедуру”, а як
+                        крок до більш вільного, стійкого і керованого руху в повсякденному
+                        житті.
+                      </p>
                     </div>
                   </section>
 
-                  <section className="miniBlock">
-                    <h3>Як приймати</h3>
-                    <ol className="steps">
-                      {active.howToUse.map((x) => <li key={x}>{x}</li>)}
-                    </ol>
-                    {active.course ? <p className="muted" style={{ marginTop: 10 }}>{active.course}</p> : null}
-                    {active.notes?.length ? (
-                      <div className="noteBox">
-                        {active.notes.map((n) => <div key={n}>• {n}</div>)}
+                  <div className="herbPanel__content">
+                    <section className="miniBlock">
+                      <h3>Що дає цей формат</h3>
+                      <ul className="bullets">
+                        {active.effect.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section className="miniBlock">
+                      <h3>Опис</h3>
+                      {active.description.map((p, i) => (
+                        <p key={i} className="muted" style={{ marginTop: i ? 10 : 0 }}>
+                          {p}
+                        </p>
+                      ))}
+                    </section>
+
+                    <section className="miniBlock">
+                      <h3>Для чого підходить</h3>
+                      <div className="chips">
+                        {active.ingredients.map((x) => (
+                          <span key={x} className="chip">
+                            {x}
+                          </span>
+                        ))}
                       </div>
-                    ) : null}
-                  </section>
-                  <div className="section__actions" style={{ marginTop: 14 }}>
-                    <a className="btn btn--primary" href={viberLinks.iryna} target="_blank" rel="noreferrer">
-                      Підібрати збір у Viber
-                    </a>
-                    <button className="btn btn--ghost" onClick={() => setActive(null)} type="button">
-                      Закрити
-                    </button>
+                    </section>
+
+                    <section className="miniBlock">
+                      <h3>Як проходить заняття</h3>
+                      <ol className="steps">
+                        {active.howToUse.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ol>
+
+                      {active.course ? (
+                        <p className="muted" style={{ marginTop: 10 }}>
+                          {active.course}
+                        </p>
+                      ) : null}
+
+                      {active.notes?.length ? (
+                        <div className="noteBox">
+                          {active.notes.map((n) => (
+                            <div key={n}>• {n}</div>
+                          ))}
+                        </div>
+                      ) : null}
+                    </section>
+
+                    <div className="section__actions" style={{ marginTop: 14 }}>
+                      <a
+                        className="btn btn--primary"
+                        href={viberLinks.iryna}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Записатися у Viber
+                      </a>
+                      <button className="btn btn--ghost" onClick={() => setActive(null)} type="button">
+                        Закрити
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        )}
-      </main>
-    </div>
-  </PageFrame>
+          )}
+        </main>
+      </div>
+    </PageFrame>
   );
 }

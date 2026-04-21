@@ -1,27 +1,33 @@
 /* чтобы НИКОГДА не появлялся горизонтальный скролл */
-html, body { overflow-x: hidden; }
+html, body{
+  overflow-x: hidden;
+}
 
 .pageFrame{
   position: relative;
   min-height: 100vh;
 }
 
-/* контент выше водяного знака */
+/* контент выше фона */
 .pageFrame__content{
   position: relative;
   z-index: 2;
 }
 
-/* Водяной знак ВСЕГДА сзади и не мешает кликам */
+/* =========================
+   WATERMARK (фон-бренд)
+   ========================= */
+
 .wm{
   position: fixed;
   left: 50%;
-  top: 62%;
-  transform: translate(-50%, -50%); /* rotate добавим инлайном */
-  width: min(1200px, 120vw);        /* вот это спасает на 100%/125% */
-  height: min(1200px, 120vw);
-  opacity: 0.06;
+  top: 60%;
+  transform: translate(-50%, -50%);
 
+  width: min(1200px, 120vw);
+  height: min(1200px, 120vw);
+
+  opacity: 0.05;
   pointer-events: none;
   z-index: 1;
 
@@ -29,27 +35,44 @@ html, body { overflow-x: hidden; }
   background-position: center;
   background-size: contain;
 
-  filter: saturate(1.15) contrast(1.1);
+  filter: blur(1px) saturate(1.1);
 }
 
-/* если хочешь “правее и ближе к центру” — смещай translate */
+/* вариант смещения (если хочешь “как у activcore — не по центру”) */
 .wm.rightish{
   left: 62%;
-  top: 60%;
+  top: 58%;
 }
+
+/* можно добавить второй слой — это уже ВАУ уровень */
+.wm.soft{
+  opacity: 0.025;
+  filter: blur(6px);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* =========================
+   GLOBAL BACKGROUND
+   ========================= */
+
 .pageFrame__bg{
   background:
-    radial-gradient(circle at 15% 20%, rgba(66,102,255,.18), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(255,107,107,.14), transparent 42%),
-    linear-gradient(135deg,
-      rgba(66,102,255,.10) 0%,
-      rgba(66,102,255,.06) 40%,
-      rgba(255,107,107,.08) 100%
+    radial-gradient(circle at 15% 20%, rgba(62,199,183,.10), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(255,79,163,.10), transparent 42%),
+    linear-gradient(180deg,
+      var(--bg-soft) 0%,
+      var(--bg-app) 100%
     );
 }
 
+/* =========================
+   BRAND FIX (лого в header)
+   ========================= */
+
 .brand__badge{
-  background: rgba(255,255,255,.85);
-  border: 1px solid rgba(0,0,0,.06);
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(0,0,0,.05);
+  box-shadow: 0 10px 28px rgba(31,56,76,.10);
+
+  backdrop-filter: blur(10px);
 }

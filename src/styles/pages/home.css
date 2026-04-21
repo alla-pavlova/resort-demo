@@ -3,70 +3,90 @@
    ========================= */
 
 .reviewsPreview{
-  padding-top: 26px;
-  padding-bottom: 12px;
+  padding-top: 28px;
+  padding-bottom: 16px;
 }
 
 .reviewsPreview__top{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 14px;
-  flex-wrap:wrap;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
 .reviewsPreview__title{
-  margin:0;
+  margin: 0;
   font-size: 28px;
+  line-height: 1.04;
   font-weight: 1000;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .reviewsPreview__lead{
   margin: 6px 0 0;
   color: var(--ink-soft);
   font-weight: 650;
+  line-height: 1.5;
 }
 
 /* grid only for preview */
 .reviewsPreview__grid{
-  display:grid;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-/* чтобы карточки не растягивались “простынями” на широких экранах */
+/* чтобы карточки не растягивались на очень широких экранах */
 @media (min-width: 1200px){
   .reviewsPreview__grid{
     grid-template-columns: repeat(2, minmax(0, 520px));
-    justify-content: start; /* хочешь по центру — поставь center */
+    justify-content: start;
   }
 }
 
 @media (max-width: 860px){
-  .reviewsPreview__grid{ grid-template-columns: 1fr; }
+  .reviewsPreview__grid{
+    grid-template-columns: 1fr;
+  }
 }
 
-/* компактная версия карточки именно для превью */
+/* =========================
+   COMPACT REVIEW CARD
+   ========================= */
+
 .reviewCard--compact{
-  padding: 14px 14px;
   min-height: 70px;
+  padding: 14px;
+  border-radius: 22px;
 }
 
 .reviewCard--compact .reviewCard__name{
   font-weight: 950;
+  color: var(--ink);
 }
 
 .reviewCard--compact .reviewCard__rating{
   font-size: 14px;
   letter-spacing: .02em;
+  color: var(--accent);
 }
 
-/* если хочешь ещё “премиум”: звезды чуть темнее/контрастнее */
+/* звезды чуть контрастнее */
 .reviewCard--compact .reviewCard__rating span{
   opacity: .95;
 }
 
-.manifest--home p{ color: var(--brown-700); }
-.manifest--home strong{ color: var(--brown-900); }
+/* =========================
+   MANIFEST ON HOME
+   ========================= */
+
+.manifest--home p{
+  color: var(--ink-soft);
+}
+
+.manifest--home strong{
+  color: var(--ink);
+}

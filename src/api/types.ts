@@ -62,11 +62,6 @@ export type ReviewIn = {
 
 export type ReviewsListResponse = Review[];
 
-export type TokenOut = {
-  access_token: string;
-  token_type: string;
-};
-
 // ===================================================
 // ==================== SEARCH =======================
 // ===================================================

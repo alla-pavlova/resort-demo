@@ -1,25 +1,87 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import PageFrame from "../components/PageFrame";
 import "../styles/shop.css";
 
 type ShopCartItem = {
-  id: number;
-  slug: string;
+  id: string;
+  slug?: string;
   title: string;
   price: number;
   image: string;
   quantity: number;
 };
 
+type ShopOrderItem = {
+  id: string;
+  title: string;
+  price: number;
+  quantity: number;
+  image?: string;
+};
+
+function saveShopOrderToAccount(items: ShopCartItem[]) {
+  const existingOrdersRaw = localStorage.getItem("accountShopOrders");
+  const existingPaymentsRaw = localStorage.getItem("paymentsHistory");
+
+  const existingOrders = existingOrdersRaw ? JSON.parse(existingOrdersRaw) : [];
+  const existingPayments = existingPaymentsRaw ? JSON.parse(existingPaymentsRaw) : [];
+
+  const orderItems: ShopOrderItem[] = items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    price: item.price,
+    quantity: item.quantity,
+    image: item.image,
+  }));
+
+  const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const newOrder = {
+    id: `shop_order_${Date.now()}`,
+    type: "shop",
+    title: "Замовлення товарів магазину",
+    createdAt: new Date().toISOString(),
+    totalAmount,
+    items: orderItems,
+    status: "paid",
+  };
+
+  const payment = {
+    id: `shop_pay_${Date.now()}`,
+    title: "Замовлення товарів магазину",
+    amount: totalAmount,
+    status: "paid",
+    createdAt: new Date().toISOString(),
+    method: "card",
+  };
+
+  localStorage.setItem(
+    "accountShopOrders",
+    JSON.stringify([newOrder, ...existingOrders])
+  );
+
+  localStorage.setItem(
+    "paymentsHistory",
+    JSON.stringify([payment, ...existingPayments])
+  );
+}
+
 export default function ShopCartPage() {
+  const navigate = useNavigate();
+
   const [items, setItems] = useState<ShopCartItem[]>(() => {
-    const saved = localStorage.getItem("lebedi-shop-cart");
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem("ALLSANUM-shop-cart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("lebedi-shop-cart", JSON.stringify(items));
+    localStorage.setItem("ALLSANUM-shop-cart", JSON.stringify(items));
+    window.dispatchEvent(new Event("shop-cart-updated"));
   }, [items]);
 
   const totalCount = useMemo(
@@ -32,7 +94,7 @@ export default function ShopCartPage() {
     [items]
   );
 
-  const increase = (id: number) => {
+  const increase = (id: string) => {
     setItems((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, quantity: item.quantity + 1 } : item
@@ -40,7 +102,7 @@ export default function ShopCartPage() {
     );
   };
 
-  const decrease = (id: number) => {
+  const decrease = (id: string) => {
     setItems((prev) =>
       prev
         .map((item) =>
@@ -50,12 +112,22 @@ export default function ShopCartPage() {
     );
   };
 
-  const removeItem = (id: number) => {
+  const removeItem = (id: string) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
   const clearCart = () => {
     setItems([]);
+  };
+
+  const handleCheckoutInAccount = () => {
+    if (items.length === 0) return;
+
+    saveShopOrderToAccount(items);
+    localStorage.removeItem("ALLSANUM-shop-cart");
+    window.dispatchEvent(new Event("shop-cart-updated"));
+    setItems([]);
+    navigate("/account");
   };
 
   return (
@@ -101,7 +173,11 @@ export default function ShopCartPage() {
               <div className="cartList">
                 {items.map((item) => (
                   <article key={item.id} className="cartItem">
-                    <img src={item.image} alt={item.title} className="cartItem__image" />
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="cartItem__image"
+                    />
 
                     <div className="cartItem__info">
                       <p className="cartItem__category">Товар магазину</p>
@@ -121,7 +197,9 @@ export default function ShopCartPage() {
                         </button>
                       </div>
 
-                      <div className="cartItem__sum">{item.price * item.quantity} грн</div>
+                      <div className="cartItem__sum">
+                        {item.price * item.quantity} грн
+                      </div>
 
                       <button
                         type="button"
@@ -141,9 +219,14 @@ export default function ShopCartPage() {
                 <div className="cartSummary__total">{totalPrice} грн</div>
 
                 <div className="cartSummary__buttons">
-                  <Link to="/shop#order" className="cartBtn cartBtn--primary">
-                    Оформити замовлення
-                  </Link>
+                  <button
+                    type="button"
+                    className="cartBtn cartBtn--primary"
+                    onClick={handleCheckoutInAccount}
+                  >
+                    Оформити в кабінеті
+                  </button>
+
                   <Link to="/shop" className="cartBtn cartBtn--ghost">
                     Продовжити вибір
                   </Link>

@@ -8,10 +8,10 @@ type Props = {
 };
 
 const STUDIO_ADDRESS_UK =
-  "вул. Ніла Армстронга, 2D, Дніпро, Україна";
+  "вул.";
 
 const STUDIO_QUERY_UK =
-  "вул. Ніла Армстронга, 2D, Дніпро, Україна";
+  "вул.";
 
 // Автоподстановка по языку (можно подточить формулировки)
 function getDefaultCityByLang(lang: Props["lang"]) {

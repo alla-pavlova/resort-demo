@@ -5,7 +5,12 @@ import type { UserPublic } from "../api/authTypes";
 import type { ContactMessage } from "../api/types";
 import { useNavigate } from "react-router-dom";
 import PageFrame from "../components/PageFrame";
-import { reviewLabel, sentimentClass, sentimentKey, starsText } from "../components/ui/reviewsUi";
+import {
+  reviewLabel,
+  sentimentClass,
+  sentimentKey,
+  starsText,
+} from "../components/ui/reviewsUi";
 import {
   ResponsiveContainer,
   PieChart,
@@ -21,6 +26,7 @@ import {
 
 type PvMap = Record<string, number>;
 type ChartItem = { name: string; value: number };
+
 type ReviewMini = {
   id: number;
   author_name: string;
@@ -46,28 +52,58 @@ export default function AdminDashboardPage() {
   const [contacts, setContacts] = useState<ContactMessage[]>([]);
   const [reviews, setReviews] = useState<ReviewMini[]>([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Адмінка | LebedI";
+    let alive = true;
+    document.title = "Адмінка | ALLSANUM";
 
-    authApi.me().then(setMe).catch(() => navigate("/auth"));
+    authApi
+      .me()
+      .then(async (u) => {
+        if (!alive) return;
 
-    Promise.all([
-      api.get<UserPublic[]>("/api/admin/users"),
-      api.get<ContactMessage[]>("/api/contact/all"),
-      fetch(`${import.meta.env.VITE_API_URL || ""}/api/reviews?limit=5&only_published=true`).then((r) =>
-        r.ok ? r.json() : Promise.reject(new Error("Reviews error"))
-      ),
-    ])
-      .then(([usersData, contactsData, reviewsData]) => {
+        if (u.role !== "admin") {
+          navigate("/account", { replace: true });
+          return;
+        }
+
+        setMe(u);
+        localStorage.setItem("user_role", u.role);
+        localStorage.setItem("user_email", u.email ?? "");
+
+        const [usersData, contactsData, reviewsData] = await Promise.all([
+          api.get<UserPublic[]>("/api/admin/users"),
+          api.get<ContactMessage[]>("/api/contact/all"),
+          fetch(
+            `${import.meta.env.VITE_API_URL || ""}/api/reviews?limit=5&only_published=true`
+          ).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Reviews error")))),
+        ]);
+
+        if (!alive) return;
+
         setUsers(usersData);
         setContacts(contactsData);
         setReviews(reviewsData);
         setError("");
       })
       .catch((e: unknown) => {
-        setError(e instanceof Error ? e.message : "Помилка завантаження адмінки");
+        if (!alive) return;
+
+        const message =
+          e instanceof Error ? e.message : "Помилка завантаження адмінки";
+
+        setError(message);
+        logout();
+        navigate("/auth", { replace: true });
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
       });
+
+    return () => {
+      alive = false;
+    };
   }, [navigate]);
 
   const pvData = useMemo(() => {
@@ -107,6 +143,22 @@ export default function AdminDashboardPage() {
     window.location.href = "/";
   };
 
+  if (loading) {
+    return (
+      <PageFrame>
+        <div className="container section">
+          <div className="card">
+            <div className="card__head">
+              <h2>Завантаження адмінки</h2>
+              <span className="muted">перевіряємо роль і підтягуємо дані</span>
+            </div>
+            <p className="muted">Ще секунда — і дашборд буде готовий.</p>
+          </div>
+        </div>
+      </PageFrame>
+    );
+  }
+
   return (
     <PageFrame>
       <div className="container section">
@@ -121,7 +173,7 @@ export default function AdminDashboardPage() {
 
             <div className="cab__actions">
               <span className="roleBadge roleBadge--coral">
-                {me?.role ?? "admin"}
+                {me?.role === "admin" ? "Адміністратор" : "—"}
               </span>
 
               <button
@@ -138,6 +190,14 @@ export default function AdminDashboardPage() {
                 onClick={() => navigate("/admin/inbox")}
               >
                 Inbox
+              </button>
+
+              <button
+                className="btn btn--ghost"
+                type="button"
+                onClick={() => navigate("/account")}
+              >
+                Кабінет
               </button>
 
               <button
@@ -302,28 +362,42 @@ export default function AdminDashboardPage() {
                     <XAxis dataKey="name" />
                     <YAxis allowDecimals={false} />
                     <ReTooltip />
-                    <Bar dataKey="value" />
+                    <Bar dataKey="value">
+                      {pvData.map((_, i) => (
+                        <Cell key={i} fill={colors[i % colors.length]} />
+                      ))}
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-
-              <p className="muted" style={{ marginTop: 12 }}>
-                Дані беруться з localStorage і потрібні поки що як тимчасова MVP-аналітика.
-              </p>
-
-              <button
-                className="btn btn--ghost"
-                type="button"
-                onClick={() => {
-                  localStorage.removeItem("pv");
-                  window.location.reload();
-                }}
-                style={{ marginTop: 12 }}
-              >
-                Скинути аналітику
-              </button>
             </section>
-            
+
+            <section className="card">
+              <div className="card__head">
+                <h2>Користувачі</h2>
+                <span className="muted">останні профілі</span>
+              </div>
+
+              {users.length === 0 ? (
+                <p className="muted">Користувачів поки що немає.</p>
+              ) : (
+                <div className="cardsGrid" style={{ gridTemplateColumns: "1fr", gap: 10 }}>
+                  {users.slice(0, 6).map((u) => (
+                    <article key={u.id} className="reviewCard">
+                      <div className="reviewCard__top">
+                        <div className="reviewCard__name">{u.email ?? u.phone ?? `#${u.id}`}</div>
+                        <div className="muted">{u.role}</div>
+                      </div>
+
+                      <div className="reviewCard__meta">
+                        <span className="tag">#{u.id}</span>
+                        {u.phone ? <span className="tag">{u.phone}</span> : null}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
           </div>
         </div>
       </div>

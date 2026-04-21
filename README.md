@@ -1,5 +1,5 @@
 =======
-# LS Resort Frontend
+# ALLSANUM Frontend
 
 Frontend part of the body restoration studio website.
 
@@ -21,5 +21,5 @@ This project represents the client-side application built with React and Vite.
 Clone the repository:
 
 ```bash
-git clone https://github.com/Pavlo-fo95/ls-resort-frontend.git
+git clone https://github.com/alla-pavlova/ls-resort-frontend.git
 cd ls-resort-frontend

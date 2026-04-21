@@ -1,68 +1,137 @@
-/* focus */
-input:focus, textarea:focus{
-  outline:none;
-  border-color: rgba(91,124,250,.55);
-  box-shadow: 0 0 0 3px rgba(91,124,250,.15);
+/* =========================
+   FORM FOCUS
+   ========================= */
+
+input:focus,
+textarea:focus,
+select:focus{
+  outline: none;
+  border-color: rgba(62,199,183,.45);
+  box-shadow: 0 0 0 4px rgba(62,199,183,.14);
 }
 
-.muted{ color: var(--ink-soft); font-weight: 600; }
+.muted{
+  color: var(--ink-soft);
+  font-weight: 600;
+}
 
-/* buttons */
+/* =========================
+   BUTTONS
+   ========================= */
+
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  border-radius:999px;
-  padding: 10px 14px;
-  font-weight:800;
-  line-height:1;
-  border: 1px solid var(--stroke);
-  background: rgba(255,255,255,.55);
-  transition: transform .12s ease, background .12s ease, filter .12s ease;
-}
-:root[data-theme="dark"] .btn{ background: rgba(255,255,255,.06); }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-.btn:hover{ transform: translateY(-1px); }
+  cursor: pointer;
+  text-decoration: none;
+
+  border-radius: 999px;
+  padding: 12px 16px;
+  border: 1px solid var(--stroke);
+
+  background: rgba(255,255,255,.88);
+  color: var(--ink);
+
+  font-weight: 800;
+  line-height: 1;
+
+  transition:
+    transform .15s ease,
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    color .18s ease;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
 .btn--primary{
-  background: var(--primary);
-  color:#fff;
-  border-color: rgba(95,116,255,.55);
-}
-.btn--ghost{
-  background: transparent;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border-color: transparent;
 }
 
-/* cards */
+.btn--ghost{
+  background: rgba(255,255,255,.58);
+  color: var(--ink);
+  border-color: rgba(0,0,0,.05);
+}
+
+.btn--ghost:hover{
+  background: rgba(255,255,255,.82);
+}
+
+.btn--accent{
+  background: rgba(255,79,163,.10);
+  color: #c54183;
+  border-color: rgba(255,79,163,.16);
+}
+
+.btn--accent:hover{
+  background: rgba(255,79,163,.16);
+}
+
+/* =========================
+   CARDS
+   ========================= */
+
 .card{
-  background: var(--surface);
-  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.84);
+  border: 1px solid rgba(0,0,0,.05);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 16px;
+  padding: 18px;
 }
+
 .card__head{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:baseline;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   margin-bottom: 12px;
 }
-.card__head h2{ margin:0; font-size: 20px; }
-.card__foot{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
 
-/* role badge (не конфликтует с .badge корзины) */
+.card__head h2{
+  margin: 0;
+  font-size: 20px;
+}
+
+.card__foot{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* =========================
+   ROLE BADGES
+   ========================= */
+
 .roleBadge{
+  display: inline-flex;
+  align-items: center;
+
   padding: 8px 12px;
   border-radius: 999px;
+
   font-weight: 900;
-  letter-spacing:.2px;
+  letter-spacing: .2px;
   color: #fff;
-  display:inline-flex;
-  align-items:center;
 }
-.roleBadge--blue{ background: var(--primary); }
-.roleBadge--coral{ background: var(--coral); color:#0b1630; }
+
+.roleBadge--blue{
+  background: var(--primary);
+}
+
+.roleBadge--coral{
+  background: var(--accent);
+  color: #fff;
+}
 
 /* =========================
    PHILOSOPHY DIAGONAL
@@ -71,17 +140,19 @@ input:focus, textarea:focus{
 .philosophyDiagonal{
   position: relative;
   overflow: hidden;
-  padding: 68px 20px 54px;
-  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(248,249,252,.98));
+  padding: 72px 20px 56px;
+
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.70)),
+    linear-gradient(135deg, rgba(62,199,183,.08), rgba(255,79,163,.06));
 }
 
-/* основная диагональ */
 .philosophyDiagonal__line{
   position: absolute;
   top: 8px;
   left: -14%;
   width: 155%;
-  height: 250px;
+  height: 240px;
   transform: rotate(-8deg);
   z-index: 0;
   pointer-events: none;
@@ -89,21 +160,20 @@ input:focus, textarea:focus{
   background:
     linear-gradient(
       90deg,
-      rgba(130, 118, 255, 0.02) 0%,
-      rgba(130, 118, 255, 0.16) 16%,
-      rgba(255, 220, 220, 0.26) 36%,
-      rgba(255, 255, 255, 0.62) 50%,
-      rgba(255, 220, 220, 0.26) 64%,
-      rgba(130, 118, 255, 0.16) 84%,
-      rgba(130, 118, 255, 0.02) 100%
+      rgba(62,199,183,0.02) 0%,
+      rgba(62,199,183,0.14) 16%,
+      rgba(255,214,232,0.20) 36%,
+      rgba(255,255,255,0.58) 50%,
+      rgba(255,214,232,0.20) 64%,
+      rgba(62,199,183,0.14) 84%,
+      rgba(62,199,183,0.02) 100%
     );
 
   filter: blur(8px);
-  opacity: .98;
+  opacity: .95;
   animation: lightFlow 7s ease-in-out infinite;
 }
 
-/* внутреннее свечение луча */
 .philosophyDiagonal__line::after{
   content: "";
   position: absolute;
@@ -112,14 +182,13 @@ input:focus, textarea:focus{
   background: linear-gradient(
     90deg,
     rgba(255,255,255,0),
-    rgba(255,255,255,.55),
+    rgba(255,255,255,.48),
     rgba(255,255,255,0)
   );
   filter: blur(14px);
-  opacity: .95;
+  opacity: .9;
 }
 
-/* слабая дополнительная подсветка */
 .philosophyDiagonal::after{
   content: "";
   position: absolute;
@@ -131,11 +200,11 @@ input:focus, textarea:focus{
   background: linear-gradient(
     90deg,
     rgba(255,255,255,0),
-    rgba(255,255,255,.22),
+    rgba(255,255,255,.18),
     rgba(255,255,255,0)
   );
   filter: blur(18px);
-  opacity: .85;
+  opacity: .75;
   pointer-events: none;
   z-index: 0;
 }
@@ -151,36 +220,41 @@ input:focus, textarea:focus{
 .philosophyDiagonal__title{
   margin: 0 0 24px;
   max-width: 760px;
+
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.04;
   font-weight: 900;
   letter-spacing: -0.03em;
-  color: rgba(114, 103, 241, 0.78);
-  text-shadow: 0 2px 18px rgba(120,120,255,.18);
+
+  color: var(--ink);
+  text-shadow: 0 8px 24px rgba(62,199,183,.08);
 }
 
 .philosophyDiagonal__text{
   margin: 0 0 16px;
   max-width: 760px;
+
   font-size: 18px;
   line-height: 1.72;
-  color: #6b4f3f;
   font-weight: 600;
+
+  color: var(--ink-soft);
 }
 
 .philosophyDiagonal__accent{
   margin-top: 20px;
   max-width: 760px;
+
   font-weight: 800;
-  color: #4b352a;
+  color: var(--primary-2);
 }
 
-/* слова вдоль диагонали */
 .philosophyDiagonal__words{
   position: absolute;
   left: 41%;
   top: 178px;
   width: 760px;
+
   text-align: center;
   transform: rotate(-8deg);
   z-index: 1;
@@ -192,91 +266,27 @@ input:focus, textarea:focus{
   text-transform: uppercase;
   white-space: nowrap;
 
-  color: rgba(102, 92, 82, .30);
-  text-shadow: 0 1px 10px rgba(255,255,255,.18);
+  color: rgba(107,122,134,.24);
+}
+/* блок философии */
+.philosophySection,
+.philosophyBlock,
+.homePhilosophy{
+  position: relative;
 }
 
-@keyframes lightFlow{
-  0%{
-    opacity: .84;
-  }
-  50%{
-    opacity: 1;
-  }
-  100%{
-    opacity: .84;
-  }
+/* если фон с прозрачностью/градиентом */
+html[data-theme="light"] .philosophySection,
+html[data-theme="light"] .philosophyBlock,
+html[data-theme="light"] .homePhilosophy{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.70));
 }
 
-@media (max-width: 1200px){
-  .philosophyDiagonal{
-    padding: 60px 16px 48px;
-  }
+/* =========================
+   CARD MEDIA
+   ========================= */
 
-  .philosophyDiagonal__content{
-    padding-left: 36px;
-  }
-
-  .philosophyDiagonal__title{
-    max-width: 680px;
-  }
-
-  .philosophyDiagonal__words{
-    left: 38%;
-    top: 168px;
-    width: 620px;
-    font-size: 11px;
-    letter-spacing: .34em;
-  }
-}
-
-@media (max-width: 900px){
-  .philosophyDiagonal{
-    padding: 46px 16px 40px;
-  }
-
-  .philosophyDiagonal__line{
-    top: 18px;
-    left: -30%;
-    width: 190%;
-    height: 180px;
-    transform: rotate(-10deg);
-    filter: blur(10px);
-  }
-
-  .philosophyDiagonal__content{
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .philosophyDiagonal__title{
-    font-size: clamp(28px, 8vw, 42px);
-    line-height: 1.08;
-    max-width: 100%;
-  }
-
-  .philosophyDiagonal__text{
-    font-size: 16px;
-    line-height: 1.65;
-  }
-
-  .philosophyDiagonal__words{
-    left: 34%;
-    top: 132px;
-    width: 420px;
-    font-size: 10px;
-    letter-spacing: .24em;
-  }
-}
-
-@media (max-width: 640px){
-  .philosophyDiagonal__words{
-    display: none;
-  }
-}
-
-/* снять “сумерки” */
-/* media inside cards (no dark overlay) */
 .card__media{
   position: relative;
   overflow: hidden;
@@ -289,24 +299,20 @@ input:focus, textarea:focus{
   height: 100%;
   object-fit: cover;
   display: block;
+
   filter: none !important;
   opacity: 1 !important;
   mix-blend-mode: normal !important;
 }
 
-/* if you had an overlay before */
 .card__media::before{
   content: none !important;
-  opacity: 0 !important;
-  background: transparent !important;
 }
 
-/* card spacing */
-.card{
-  padding: 18px;
-}
+/* =========================
+   TYPOGRAPHY HELPERS
+   ========================= */
 
-/* typography */
 .section h2{
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -316,156 +322,220 @@ input:focus, textarea:focus{
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: #2f2a26;
+  color: var(--ink);
 }
 
 .cardText{
   font-size: 15.5px;
   line-height: 1.65;
-  color: rgba(47,42,38,.82);
+  color: var(--ink-soft);
 }
 
 .cardMeta{
   font-size: 13px;
-  color: rgba(47,42,38,.65);
+  color: var(--ink-muted);
 }
 
-/* BLOG ARTICLE — DARK FIX */
-:root[data-theme="dark"] .blogArticle,
-:root[data-theme="dark"] .articlePage {
-  color: #5a4032; /* тёплый коричневый */
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 980px){
+  .philosophyDiagonal{
+    padding: 56px 16px 44px;
+  }
+
+  .philosophyDiagonal__content{
+    padding-left: 24px;
+  }
+
+  .philosophyDiagonal__title{
+    font-size: clamp(30px, 6vw, 46px);
+  }
+
+  .philosophyDiagonal__text{
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .philosophyDiagonal__words{
+    left: 34%;
+    top: 138px;
+    width: 440px;
+    font-size: 10px;
+    letter-spacing: .24em;
+  }
 }
 
-.header__right{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-left:auto;
+@media (max-width: 640px){
+  .philosophyDiagonal{
+    padding: 44px 14px 36px;
+  }
+
+  .philosophyDiagonal__content{
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .philosophyDiagonal__title{
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.06;
+  }
+
+  .philosophyDiagonal__text{
+    font-size: 15px;
+  }
+
+  .philosophyDiagonal__words{
+    display: none;
+  }
+
+  .card{
+    padding: 16px;
+  }
+
+  .cardTitle{
+    font-size: 17px;
+  }
+
+  .cardText{
+    font-size: 15px;
+  }
+}
+html[data-theme="dark"] .btn{
+  background: rgba(255,255,255,.06);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
 }
 
-.headerActions{
-  display:flex;
-  align-items:center;
-  gap:10px;
+html[data-theme="dark"] .btn--ghost{
+  background: rgba(255,255,255,.04);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
 }
 
-.iconBtn{
-  position:relative;
-  width:40px;
-  height:40px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.24);
-  background: rgba(255,255,255,.08);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  transition:.25s ease;
+html[data-theme="dark"] .btn--primary{
+  color: #fff;
+  border-color: transparent;
 }
 
-.iconBtn:hover{
-  background: rgba(255,255,255,.16);
+html[data-theme="dark"] .heroAction,
+html[data-theme="dark"] .btnGhost,
+html[data-theme="dark"] .floatingCardsAction{
+  background: rgba(255,255,255,.06);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+}
+
+html[data-theme="dark"] .heroAction--primary,
+html[data-theme="dark"] .btnPrimary,
+html[data-theme="dark"] .floatingCardsAction--primary{
+  color: #fff;
+  border: none;
+}
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .cardMeta,
+html[data-theme="dark"] .cardText,
+html[data-theme="dark"] .reviewCard__text,
+html[data-theme="dark"] .healthCard__subtitle,
+html[data-theme="dark"] .scheduleCard__addr,
+html[data-theme="dark"] .programCard__tag{
+  color: var(--ink-soft) !important;
+}
+
+html[data-theme="dark"] .cardTitle,
+html[data-theme="dark"] .reviewCard__name,
+html[data-theme="dark"] .scheduleCard__title,
+html[data-theme="dark"] .healthCard__title{
+  color: var(--ink) !important;
+}
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 800;
+  line-height: 1;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.btn:hover{
   transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
 }
 
-.badge{
-  position:absolute;
-  top:-5px;
-  right:-5px;
-  min-width:18px;
-  height:18px;
-  padding:0 4px;
-  border-radius:999px;
-  background:#ff6b6b;
-  color:#fff;
-  font-size:11px;
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  line-height:1;
+.btn--primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border-color: transparent;
 }
 
-.drawer__head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:18px;
+.btn--ghost{
+  background: rgba(255,255,255,.34);
+  color: var(--ink);
+  border-color: rgba(255,255,255,.46);
+}
+/* заголовок */
+.philosophyTitle,
+.homePhilosophy__title,
+.philosophyBlock__title{
+  color: #eef2f7;
+  line-height: .96;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+  text-shadow: 0 2px 16px rgba(255,255,255,.18);
 }
 
-.drawer__title{
-  font-size:22px;
-  font-weight:900;
+/* основной текст */
+.philosophyText,
+.homePhilosophy__text,
+.philosophyBlock__text{
+  color: rgba(100, 116, 139, .92);
+  font-weight: 600;
+  line-height: 1.75;
 }
 
-.drawer__close{
-  border:none;
-  background:transparent;
-  font-size:28px;
-  cursor:pointer;
-  color:inherit;
+/* акцентная строка внизу */
+.philosophyAccent,
+.homePhilosophy__accent{
+  color: #2cc9bb;
+  font-weight: 800;
+}
+.philosophyTitle,
+.homePhilosophy__title,
+.philosophyBlock__title{
+  color: #dfe7ef;
+  opacity: 1;
+}
+@keyframes lightFlow{
+  0%{ opacity: .84; }
+  50%{ opacity: 1; }
+  100%{ opacity: .84; }
+}
+/* большой брендовый заголовок — мягкий, но видимый */
+.philosophyTitle,
+.homePhilosophy__title{
+  color: #e7edf3;
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 900;
+  line-height: .94;
 }
 
-.drawer__section{
-  display:grid;
-  gap:10px;
-  padding:14px 0;
-  border-top:1px solid rgba(255,255,255,.12);
+/* абзацы — темнее */
+.philosophyText,
+.homePhilosophy__text{
+  color: #94a3b8;
 }
 
-.drawer__label{
-  font-size:12px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  opacity:.7;
-  font-weight:800;
-}
-
-.drawer__langs{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.drawer__langs button{
-  border:none;
-  background:rgba(255,255,255,.08);
-  color:inherit;
-  border-radius:999px;
-  padding:8px 12px;
-  cursor:pointer;
-  font-weight:700;
-}
-
-.drawer__link,
-.drawer__linkBtn{
-  text-align:left;
-  text-decoration:none;
-  color:inherit;
-  background:none;
-  border:none;
-  padding:0;
-  font:inherit;
-  cursor:pointer;
-}
-
-.drawer__action{
-  min-height:44px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:14px;
-  text-decoration:none;
-  font-weight:800;
-}
-
-.drawer__action--primary{
-  background:#6f79ff;
-  color:#fff;
-}
-
-.drawer__action--ghost{
-  background:rgba(255,255,255,.08);
-  color:inherit;
-  border:none;
+/* последняя ключевая мысль — яркая */
+.philosophyAccent,
+.homePhilosophy__accent{
+  color: #24c7ba;
 }

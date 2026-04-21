@@ -1,48 +1,65 @@
-/* ===== Floating button (молочный glass) ===== */
+/* =========================
+   START FAB
+   ========================= */
+
 .startFab{
   position: fixed;
-  right: 18px;
   top: 120px;
+  right: 18px;
   z-index: 1600;
 
   padding: 10px 18px;
   border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.06);
 
-  background: rgba(255, 248, 238, .78);
-  border: 1px solid rgba(156, 120, 92, .28);
+  background: rgba(255,255,255,.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 
-  color: rgba(92, 64, 46, .95);
+  color: var(--ink);
   font-weight: 750;
   letter-spacing: .2px;
 
   box-shadow:
-    0 10px 28px rgba(46, 31, 22, .18),
-    inset 0 0 0 1px rgba(255,255,255,.45);
+    0 10px 28px rgba(31,56,76,.12),
+    inset 0 0 0 1px rgba(255,255,255,.42);
 
   cursor: pointer;
-  transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    color .22s ease;
 }
 
 .startFab:hover{
   transform: translateY(-2px);
-  background: rgba(255, 248, 238, .92);
+  background: rgba(255,255,255,.96);
+  border-color: rgba(62,199,183,.18);
+  color: var(--primary-2);
   box-shadow:
-    0 14px 34px rgba(46, 31, 22, .22),
+    0 14px 34px rgba(31,56,76,.16),
     inset 0 0 0 1px rgba(255,255,255,.55);
 }
 
 .startFab.isOpen{
-  background: rgba(244, 232, 220, .92);
+  background: rgba(255,79,163,.10);
+  border-color: rgba(255,79,163,.18);
+  color: var(--accent);
 }
 
-/* ===== Overlay (плавное появление) ===== */
+/* =========================
+   OVERLAY
+   ========================= */
+
 .startOverlay{
   position: fixed;
   inset: 0;
   z-index: 1550;
-  background: rgba(25, 18, 14, .22);
+
+  background: rgba(46,58,69,.16);
+  backdrop-filter: blur(3px);
 
   opacity: 0;
   pointer-events: none;
@@ -54,11 +71,14 @@
   pointer-events: auto;
 }
 
-/* ===== Drawer (выезжает справа) ===== */
+/* =========================
+   DRAWER
+   ========================= */
+
 .startDrawer{
   position: fixed;
-  right: 16px;
   top: 108px;
+  right: 16px;
   z-index: 1700;
 
   width: 360px;
@@ -66,20 +86,25 @@
   max-height: calc(100vh - 140px);
   overflow: auto;
 
-  border-radius: 18px;
-  background: rgba(255, 248, 238, .92);
-  border: 1px solid rgba(156, 120, 92, .28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  box-shadow: 0 18px 54px rgba(46, 31, 22, .28);
   padding: 16px 16px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.40);
 
-  /* магия выезда */
+  background: rgba(255,255,255,.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 18px 54px rgba(31,56,76,.18),
+    inset 0 0 0 1px rgba(255,255,255,.24);
+
   transform: translateX(calc(100% + 20px));
   opacity: 0;
   pointer-events: none;
-  transition: transform .26s cubic-bezier(.2,.9,.2,1), opacity .22s ease;
+
+  transition:
+    transform .26s cubic-bezier(.2,.9,.2,1),
+    opacity .22s ease;
 }
 
 .startDrawer.isOpen{
@@ -88,26 +113,39 @@
   pointer-events: auto;
 }
 
-/* ===== Inside ===== */
+/* =========================
+   INSIDE
+   ========================= */
+
 .startClose{
   position: absolute;
-  right: 10px;
   top: 10px;
+  right: 10px;
+
   width: 34px;
   height: 34px;
+
   border-radius: 10px;
-  border: 1px solid rgba(156,120,92,.25);
-  background: rgba(255,255,255,.55);
-  color: rgba(92,64,46,.95);
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.72);
+  color: var(--ink);
+
   cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.startClose:hover{
+  background: rgba(255,255,255,.96);
+  border-color: rgba(255,79,163,.16);
+  transform: scale(1.04);
 }
 
 .startTitle{
   margin: 6px 44px 12px 0;
   font-size: 20px;
   font-weight: 900;
-  color: rgba(92,64,46,.98);
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .startNav{
@@ -118,28 +156,98 @@
 .startItem{
   display: block;
   text-decoration: none;
-  padding: 12px 12px;
+
+  padding: 12px;
   border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.05);
 
-  background: rgba(255,255,255,.55);
-  border: 1px solid rgba(156,120,92,.18);
+  background: rgba(255,255,255,.76);
+  color: var(--ink);
 
-  color: rgba(92,64,46,.98);
-  transition: transform .18s ease, background .18s ease;
+  transition:
+    transform .18s ease,
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
 }
 
 .startItem:hover{
-  background: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.96);
+  border-color: rgba(62,199,183,.18);
   transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(31,56,76,.08);
 }
 
 .startItem__title{
-  font-weight: 900;
   margin-bottom: 2px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .startItem__sub{
   font-size: 13px;
-  opacity: .85;
   font-weight: 650;
+  opacity: .9;
+  color: var(--ink-soft);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px){
+  .startFab{
+    top: auto;
+    bottom: 14px;
+    right: 12px;
+  }
+
+  .startDrawer{
+    top: auto;
+    right: 12px;
+    bottom: 72px;
+    width: min(360px, calc(100vw - 24px));
+    max-height: 70vh;
+  }
+}
+html[data-theme="dark"] .startFab{
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] .startFab:hover{
+  background: rgba(255,255,255,.12);
+}
+
+html[data-theme="dark"] .startDrawer{
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="dark"] .startClose{
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .startTitle{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .startItem{
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .startItem:hover{
+  background: rgba(255,255,255,.08);
+}
+
+html[data-theme="dark"] .startItem__sub{
+  color: var(--ink-soft);
 }

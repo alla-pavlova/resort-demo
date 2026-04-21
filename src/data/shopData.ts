@@ -24,7 +24,7 @@ export const shopCategories = [
   { key: "rollers", label: "Роли та м’ячики" },
   { key: "bricks", label: "Цеглинки та ремені" },
   { key: "oils", label: "Масажні олії" },
-  { key: "herbs", label: "Фітотовари" },
+  { key: "herbs", label: "Знаряддя відновлення" },
   { key: "vitamins", label: "Вітамінні комплекси" },
 ] as const;
 
@@ -84,7 +84,7 @@ export const shopProducts: ShopProduct[] = [
   {
     id: 7,
     slug: "herbal-recovery-blend",
-    title: "Трав’яний збір для відновлення",
+    title: "Знаряддя відновлення",
     category: "herbs",
     price: 460,
     image: "/shop/herbs-1.jpg",

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 type DrawerSection =
   | "massage"
   | "training"
-  | "herbs"
+  | "rehabilitation"
   | "health"
   | "shop"
   | "blog";
@@ -98,11 +98,11 @@ export default function SideMenuDrawer({
 
           <div className={`sideMenu__panel ${openSection === "massage" ? "is-open" : ""}`}>
             <div className="sideMenu__links">
-              <Link to="/massage" onClick={onClose}>Види масажу</Link>
+              <Link to="/massage" onClick={onClose}>Напрями масажу</Link>
               <Link to="/massage" onClick={onClose}>Масаж обличчя</Link>
               <Link to="/massage" onClick={onClose}>Вісцеральний масаж</Link>
-              <Link to="/massage" onClick={onClose}>Для жінок</Link>
-              <Link to="/massage" onClick={onClose}>Для чоловіків</Link>
+              <Link to="/massage" onClick={onClose}>Тайський масаж</Link>
+              <Link to="/massage" onClick={onClose}>Загальний масаж тіла</Link>
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function SideMenuDrawer({
           <div className={`sideMenu__panel ${openSection === "training" ? "is-open" : ""}`}>
             <div className="sideMenu__links">
               <Link to="/training" onClick={onClose}>Індивідуальні заняття</Link>
-              <Link to="/training" onClick={onClose}>Загальні заняття</Link>
+              <Link to="/training" onClick={onClose}>Групові заняття</Link>
               <Link to="/training" onClick={onClose}>Йогатерапія</Link>
               <Link to="/schedule" onClick={onClose}>Розклад</Link>
             </div>
@@ -129,18 +129,18 @@ export default function SideMenuDrawer({
         <div className="sideMenu__group">
           <button
             type="button"
-            className={`sideMenu__section ${openSection === "herbs" ? "is-open" : ""}`}
-            onClick={() => toggleSection("herbs")}
+            className={`sideMenu__section ${openSection === "rehabilitation" ? "is-open" : ""}`}
+            onClick={() => toggleSection("rehabilitation")}
           >
-            <span>Фітозбори</span>
+            <span>Реабілітація</span>
           </button>
 
-          <div className={`sideMenu__panel ${openSection === "herbs" ? "is-open" : ""}`}>
+          <div className={`sideMenu__panel ${openSection === "rehabilitation" ? "is-open" : ""}`}>
             <div className="sideMenu__links">
-              <Link to="/herbs" onClick={onClose}>Авторські збори</Link>
-              <Link to="/herbs" onClick={onClose}>Олії</Link>
-              <Link to="/herbs" onClick={onClose}>Рекомендації</Link>
-              <Link to="/herbs" onClick={onClose}>Як замовити</Link>
+              <Link to="/herbs" onClick={onClose}>Напрями реабілітації</Link>
+              <Link to="/herbs" onClick={onClose}>Мобільність і стабілізація</Link>
+              <Link to="/herbs" onClick={onClose}>Антистрес-відновлення</Link>
+              <Link to="/herbs#order" onClick={onClose}>Як почати</Link>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function SideMenuDrawer({
               <Link to="/shop" onClick={onClose}>Роли та м&apos;ячики</Link>
               <Link to="/shop" onClick={onClose}>Цеглинки та ремені</Link>
               <Link to="/shop" onClick={onClose}>Масажні олії</Link>
-              <Link to="/shop" onClick={onClose}>Фітотовари</Link>
+              <Link to="/shop" onClick={onClose}>Товари для реабілітації</Link>
               <Link to="/shop" onClick={onClose}>Вітамінні комплекси</Link>
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function SideMenuDrawer({
             className={`sideMenu__section ${openSection === "blog" ? "is-open" : ""}`}
             onClick={() => toggleSection("blog")}
           >
-            <span>Блог і корисне</span>
+            <span>Блог і відгуки</span>
           </button>
 
           <div className={`sideMenu__panel ${openSection === "blog" ? "is-open" : ""}`}>
@@ -242,9 +242,9 @@ export default function SideMenuDrawer({
         </div>
 
         <div className="sideMenu__langs">
-          <button type="button" onClick={() => onChangeLanguage("uk")}>UA</button>
-          <button type="button" onClick={() => onChangeLanguage("ru")}>RU</button>
-          <button type="button" onClick={() => onChangeLanguage("en")}>EN</button>
+          <button type="button" onClick={() => void onChangeLanguage("uk")}>UA</button>
+          <button type="button" onClick={() => void onChangeLanguage("ru")}>RU</button>
+          <button type="button" onClick={() => void onChangeLanguage("en")}>EN</button>
         </div>
       </aside>
     </div>

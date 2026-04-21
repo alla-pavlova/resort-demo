@@ -1,14 +1,22 @@
 :root{
-  --health-purple: #7b61ff;
-  --health-purple-dark: #5f46e8;
-  --health-bg: #f6f4ff;
-  --health-text: #201a35;
-  --health-soft: #6e6790;
-  --health-line: rgba(123, 97, 255, 0.16);
-  --health-card: rgba(255, 255, 255, 0.88);
-  --health-shadow: 0 18px 45px rgba(78, 54, 178, 0.14);
-  --yoga-brown: #3f332c;
-  --yoga-brown-soft: #6a564c;
+  --health-pink: #ea95be;
+  --health-pink-dark: #e78bb8;
+  --health-pink-soft: #ffd9ea;
+
+  --health-bg: #fff8fb;
+  --health-bg-2: #fff2f8;
+
+  --health-text: #2e3a45;
+  --health-soft: #7a8792;
+
+  --health-line: rgba(255, 79, 163, 0.16);
+  --health-line-strong: rgba(255, 79, 163, 0.24);
+
+  --health-card: rgba(255,255,255,0.88);
+  --health-card-strong: rgba(255,255,255,0.96);
+
+  --health-shadow: 0 18px 45px rgba(255, 79, 163, 0.12);
+  --health-shadow-soft: 0 12px 28px rgba(61, 90, 128, 0.08);
 }
 
 .healthPage{
@@ -16,17 +24,23 @@
 }
 
 .container{
-  width: min(1180px, calc(100% - 32px));
+  width: min(var(--site-width), calc(100% - var(--site-gutter) * 2));
   margin: 0 auto;
 }
 
+/* =========================
+   HERO
+   ========================= */
+
 .healthHero{
   position: relative;
-  padding: 84px 0 48px;
-  background:
-    radial-gradient(circle at top left, rgba(123, 97, 255, 0.18), transparent 34%),
-    linear-gradient(180deg, #ffffff 0%, #f7f3ff 100%);
   overflow: hidden;
+  padding: 84px 0 52px;
+
+  background:
+    radial-gradient(circle at top left, rgba(255,79,163,.14), transparent 34%),
+    radial-gradient(circle at top right, rgba(62,199,183,.08), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, var(--health-bg) 100%);
 }
 
 .healthHero::after{
@@ -36,7 +50,7 @@
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(123, 97, 255, 0.16), transparent 70%);
+  background: radial-gradient(circle, rgba(255,79,163,.14), transparent 70%);
   pointer-events: none;
 }
 
@@ -46,25 +60,30 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--health-purple-dark);
+  color: var(--health-pink-dark);
 }
 
 .healthHero__title{
   margin: 0;
-  max-width: 900px;
+  max-width: 920px;
+
   font-size: clamp(38px, 5vw, 68px);
   line-height: 0.96;
-  font-weight: 1000;
   letter-spacing: -0.04em;
+  font-weight: 1000;
+
+  color: var(--health-text);
 }
 
 .healthHero__text{
   margin: 24px 0 0;
   max-width: 760px;
+
   font-size: 18px;
   line-height: 1.6;
-  color: var(--health-soft);
   font-weight: 500;
+
+  color: var(--health-soft);
 }
 
 .healthHero__nav{
@@ -78,31 +97,40 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   min-height: 48px;
   padding: 0 18px;
+
   border-radius: 999px;
   border: 1px solid var(--health-line);
-  background: rgba(255,255,255,0.76);
+  background: rgba(255,255,255,0.82);
+
   text-decoration: none;
   color: var(--health-text);
   font-weight: 700;
-  transition: 0.24s ease;
-  backdrop-filter: blur(10px);
+
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
 }
 
 .heroAction:hover{
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(90, 72, 170, 0.12);
+  box-shadow: var(--health-shadow-soft);
+  background: rgba(255,255,255,0.96);
 }
 
 .heroAction--primary{
-  background: linear-gradient(135deg, var(--health-purple), var(--health-purple-dark));
+  background: linear-gradient(135deg, var(--health-pink), var(--health-pink-dark));
   color: #fff;
   border-color: transparent;
+  box-shadow: 0 12px 24px rgba(255,79,163,.22);
 }
 
+/* =========================
+   SECTIONS
+   ========================= */
+
 .healthSection{
-  padding: 34px 0 34px;
+  padding: 38px 0;
 }
 
 .healthSection--cards{
@@ -119,7 +147,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--health-purple-dark);
+  color: var(--health-pink-dark);
 }
 
 .healthSection__title{
@@ -128,7 +156,12 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 1000;
+  color: var(--health-text);
 }
+
+/* =========================
+   GRID
+   ========================= */
 
 .healthGrid{
   display: grid;
@@ -143,29 +176,54 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* =========================
+   CARDS
+   ========================= */
+
 .healthCard{
   position: relative;
-  border-radius: 30px;
+  min-height: 100%;
+  overflow: hidden;
+
+  border-radius: 28px;
   background: var(--health-card);
   border: 1px solid var(--health-line);
   box-shadow: var(--health-shadow);
-  overflow: hidden;
-  min-height: 100%;
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease;
+}
+
+.healthCard:hover{
+  transform: translateY(-4px);
+  border-color: var(--health-line-strong);
+  box-shadow:
+    0 22px 50px rgba(255,79,163,.16),
+    0 8px 22px rgba(61,90,128,.06);
 }
 
 .healthCard--accent{
   background:
-    linear-gradient(180deg, rgba(123, 97, 255, 0.07), rgba(255, 255, 255, 0.95));
+    linear-gradient(
+      180deg,
+      rgba(255,79,163,.08),
+      rgba(255,255,255,.96)
+    );
 }
 
 .healthCard__badge{
   display: inline-flex;
   align-items: center;
+
   margin: 18px 18px 0;
   padding: 7px 12px;
+
   border-radius: 999px;
-  background: rgba(123, 97, 255, 0.12);
-  color: var(--health-purple-dark);
+  background: rgba(255,79,163,.10);
+  color: var(--health-pink-dark);
+
   font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
@@ -191,24 +249,27 @@
   line-height: 0.98;
   letter-spacing: -0.04em;
   font-weight: 1000;
+  color: var(--health-text);
 }
 
 .healthCard__subtitle{
   margin: 16px 0 0;
   min-height: 68px;
-  color: var(--health-soft);
-  line-height: 1.55;
+
   font-size: 16px;
+  line-height: 1.55;
   font-weight: 500;
+
+  color: var(--health-soft);
 }
 
 .healthCard__price{
   margin-top: 22px;
   font-size: clamp(36px, 4vw, 56px);
   line-height: 0.95;
-  font-weight: 1000;
   letter-spacing: -0.05em;
-  color: var(--health-purple-dark);
+  font-weight: 1000;
+  color: var(--health-pink-dark);
 }
 
 .healthCard__list{
@@ -235,7 +296,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--health-purple);
+  background: var(--health-pink);
 }
 
 .healthCard__actions{
@@ -245,24 +306,30 @@
   margin-top: 24px;
 }
 
+/* =========================
+   CARD BUTTONS
+   ========================= */
+
 .btnPrimary,
 .btnGhost{
   appearance: none;
-  border: none;
   border-radius: 16px;
   min-height: 50px;
   padding: 0 18px;
+
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  transition: 0.24s ease;
+
+  transition: transform .22s ease, background .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
 
 .btnPrimary{
-  background: linear-gradient(135deg, var(--health-purple), var(--health-purple-dark));
+  border: none;
+  background: linear-gradient(135deg, var(--health-pink), var(--health-pink-dark));
   color: #fff;
-  box-shadow: 0 12px 24px rgba(94, 70, 232, 0.24);
+  box-shadow: 0 12px 24px rgba(255,79,163,.22);
 }
 
 .btnPrimary:hover{
@@ -273,90 +340,72 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(123, 97, 255, 0.08);
-  color: var(--health-purple-dark);
-  border: 1px solid rgba(123, 97, 255, 0.14);
+
+  border: 1px solid rgba(255,79,163,.14);
+  background: rgba(255,79,163,.06);
+  color: var(--health-pink-dark);
 }
 
 .btnGhost:hover{
-  background: rgba(123, 97, 255, 0.14);
+  background: rgba(255,79,163,.12);
 }
 
-@media (max-width: 980px){
-  .healthGrid--sessions,
-  .healthGrid--cards{
-    grid-template-columns: 1fr;
-  }
+/* =========================
+   ACTIVE NAV
+   ========================= */
 
-  .healthHero{
-    padding-top: 72px;
-  }
-
-  .healthHero__title{
-    max-width: 100%;
-  }
-
-  .healthCard__subtitle{
-    min-height: auto;
-  }
-}
-
-@media (max-width: 640px){
-  .healthHero__nav,
-  .healthCard__actions{
-    flex-direction: column;
-  }
-
-  .heroAction,
-  .btnPrimary,
-  .btnGhost{
-    width: 100%;
-  }
-
-  .healthCard{
-    border-radius: 24px;
-  }
-}
 .navLink--active{
-  color: var(--accent, #7b61ff);
+  color: var(--accent);
 }
 
+/* =========================
+   FLOATING BUTTON
+   ========================= */
 
 .floatingCardsBtn{
   position: fixed;
-  right: 18px;
   top: 50%;
+  right: 18px;
   transform: translateY(-50%);
   z-index: 70;
-  border: 1px solid rgba(255,255,255,.22);
-  background: rgba(123, 97, 255, 0.18);
+
+  padding: 14px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.26);
+
+  background: rgba(255,79,163,.18);
   color: #fff;
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 12px 30px rgba(76, 55, 170, .18);
-  border-radius: 999px;
-  padding: 14px 16px;
+
+  box-shadow: 0 12px 30px rgba(255,79,163,.18);
   font-weight: 800;
   letter-spacing: .02em;
   cursor: pointer;
-  transition: .25s ease;
+
+  transition: transform .25s ease, background .25s ease;
 }
 
 .floatingCardsBtn:hover{
   transform: translateY(-50%) scale(1.04);
-  background: rgba(123, 97, 255, 0.28);
+  background: rgba(255,79,163,.28);
 }
 
 .floatingCardsBtn--open{
-  opacity: .75;
+  opacity: .78;
 }
+
+/* =========================
+   FLOATING PANEL
+   ========================= */
 
 .floatingCardsOverlay{
   position: fixed;
   inset: 0;
-  background: rgba(22, 16, 42, 0.18);
-  backdrop-filter: blur(3px);
   z-index: 79;
+  background: rgba(46,58,69,.16);
+  backdrop-filter: blur(3px);
 }
 
 .floatingCardsPanel{
@@ -364,17 +413,21 @@
   top: 50%;
   right: 18px;
   transform: translateY(-50%);
+  z-index: 80;
+
   width: min(360px, calc(100vw - 28px));
   max-height: 82vh;
   overflow: auto;
-  z-index: 80;
-  border-radius: 28px;
+
   padding: 20px;
-  background: rgba(255,255,255,0.72);
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(123, 97, 255, 0.14);
-  box-shadow: 0 20px 60px rgba(70, 52, 150, 0.18);
+
+  border: 1px solid rgba(255,79,163,.14);
+  box-shadow: 0 20px 60px rgba(255,79,163,.12);
 }
 
 .floatingCardsPanel__top{
@@ -390,7 +443,7 @@
   text-transform: uppercase;
   letter-spacing: .14em;
   font-weight: 800;
-  color: #6d62a8;
+  color: var(--health-pink-dark);
 }
 
 .floatingCardsPanel__close{
@@ -399,7 +452,7 @@
   font-size: 30px;
   line-height: 1;
   cursor: pointer;
-  color: #4f457d;
+  color: var(--health-text);
 }
 
 .floatingCardsPanel__title{
@@ -408,7 +461,7 @@
   line-height: .96;
   letter-spacing: -.03em;
   font-weight: 1000;
-  color: #201a35;
+  color: var(--health-text);
 }
 
 .floatingCardsPanel__list{
@@ -419,107 +472,101 @@
 .floatingCardsItem{
   display: flex;
   justify-content: space-between;
-  gap: 14px;
   align-items: center;
+  gap: 14px;
+
   padding: 14px 16px;
-  text-decoration: none;
-  color: #201a35;
   border-radius: 18px;
-  background: rgba(255,255,255,0.64);
-  border: 1px solid rgba(123,97,255,.10);
-  transition: .22s ease;
+
+  text-decoration: none;
+  color: var(--health-text);
+
+  background: rgba(255,255,255,0.76);
+  border: 1px solid rgba(255,79,163,.10);
+
+  transition: transform .22s ease, background .22s ease;
 }
 
 .floatingCardsItem:hover{
   transform: translateY(-1px);
-  background: rgba(123,97,255,.08);
+  background: rgba(255,79,163,.08);
 }
 
 .floatingCardsItem span{
   font-weight: 700;
 }
-
-.floatingCardsItem strong{
-  color: #5f46e8;
-  white-space: nowrap;
+html[data-theme="dark"] .healthHero{
+  background:
+    radial-gradient(circle at top left, rgba(255,105,180,.08), transparent 34%),
+    linear-gradient(180deg, #18232d 0%, #111922 100%);
 }
 
-.floatingCardsPanel__actions{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
+html[data-theme="dark"] .healthHero__label,
+html[data-theme="dark"] .healthSection__kicker{
+  color: var(--accent);
 }
 
-.floatingCardsAction{
-  min-height: 48px;
-  border-radius: 16px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  text-decoration: none;
-  font-weight: 800;
-  color: #201a35;
-  background: rgba(255,255,255,.75);
-  border: 1px solid rgba(123,97,255,.12);
+html[data-theme="dark"] .healthHero__title,
+html[data-theme="dark"] .healthSection__title,
+html[data-theme="dark"] .healthCard__title{
+  color: var(--ink);
 }
 
-.floatingCardsAction--primary{
+html[data-theme="dark"] .healthHero__text,
+html[data-theme="dark"] .healthCard__subtitle,
+html[data-theme="dark"] .healthCard__list li{
+  color: var(--ink-soft);
+}
+html[data-theme="dark"] .floatingCardsOverlay{
+  background: rgba(5,10,16,.52);
+  backdrop-filter: blur(4px);
+}
+
+html[data-theme="dark"] .floatingCardsPanel{
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsPanel__label{
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .floatingCardsPanel__title{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsPanel__close{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsItem{
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsItem:hover{
+  background: rgba(255,255,255,.08);
+}
+
+html[data-theme="dark"] .floatingCardsItem span{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsItem strong{
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .floatingCardsAction{
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .floatingCardsAction--primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   color: #fff;
-  background: linear-gradient(135deg, #7b61ff, #5f46e8);
   border: none;
-}
-
-@media (max-width: 768px){
-  .floatingCardsBtn{
-    right: 12px;
-    bottom: 14px;
-    top: auto;
-    transform: none;
-  }
-
-  .floatingCardsBtn:hover{
-    transform: scale(1.03);
-  }
-
-  .floatingCardsPanel{
-    top: auto;
-    right: 12px;
-    bottom: 72px;
-    transform: none;
-    width: min(360px, calc(100vw - 24px));
-    max-height: 70vh;
-  }
-}
-.healthPage{
-  color: var(--yoga-brown);
-}
-
-.healthHero__title{
-  color: var(--yoga-brown);
-}
-
-.healthSection__title{
-  color: var(--yoga-brown);
-}
-
-.healthCard__title{
-  color: var(--yoga-brown);
-}
-
-.healthCard__subtitle{
-  color: var(--yoga-brown-soft);
-}
-
-.healthCard__list li{
-  color: var(--yoga-brown);
-}
-.healthCard__price{
-  color: var(--accent-purple);
-}
-.healthCard__price{
-  color: var(--accent-purple);
-}
-.healthCard__price{
-  color: #7b61ff;
 }

@@ -1,10 +1,16 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { shopProducts } from "../data/shopData";
 import "../styles/shop.css";
+import { useCart } from "../context/useCart";
 
 export default function ShopProductPage() {
   const { slug } = useParams();
-  const product = shopProducts.find((item) => item.slug === slug);
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+
+  const product = shopProducts.find(
+    (item) => item.slug === slug || String(item.id) === slug
+  );
 
   if (!product) {
     return (
@@ -18,6 +24,16 @@ export default function ShopProductPage() {
       </div>
     );
   }
+
+  const handleAddToCart = () => {
+    addToCart(String(product.id));
+    alert(`Додано в кошик: ${product.title}`);
+  };
+
+  const handleBuyNow = () => {
+    addToCart(String(product.id));
+    navigate("/cart");
+  };
 
   return (
     <div className="page">
@@ -63,12 +79,21 @@ export default function ShopProductPage() {
                 ← До магазину
               </Link>
 
-              <Link
-                to="/shop#order"
-                className="shopCard__btn shopCard__btn--primary shopCard__linkBtn"
+              <button
+                type="button"
+                className="shopCard__btn shopCard__btn--primary"
+                onClick={handleAddToCart}
               >
-                Як замовити
-              </Link>
+                У кошик
+              </button>
+
+              <button
+                type="button"
+                className="shopCard__btn shopCard__btn--ghost"
+                onClick={handleBuyNow}
+              >
+                Купити зараз
+              </button>
             </div>
           </div>
         </div>

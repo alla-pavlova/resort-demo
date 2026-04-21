@@ -1,102 +1,110 @@
-/* чтобы контент не прыгал под fixed header */
-.appContent{
-  padding-top: 84px;
+/* =========================
+   BASE
+   ========================= */
+
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
 }
 
-/* hero на любых страницах уходит под header */
-.appContent .hero{
-  margin-top: -84px;
+html{
+  scroll-behavior: smooth;
 }
 
-/* чтобы якоря не прятались под fixed header */
-section{ scroll-margin-top: 84px; }
-
-*{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
 body{
-  margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: var(--bg-app);
-  color: var(--brown-700);
-}
-body{
+  margin: 0;
   font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink);
+
+  background:
+    radial-gradient(circle at top left, rgba(62,199,183,.10), transparent 28%),
+    radial-gradient(circle at top right, rgba(255,122,182,.10), transparent 24%),
+    linear-gradient(180deg, var(--bg-soft), var(--bg-app));
 }
 
-.brand{
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
+/* =========================
+   APP LAYOUT
+   ========================= */
+
+.appShell{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.brandLogo{
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: transform .25s ease;
+.appContent{
+  flex: 1;
+  padding-top: var(--header-height);
 }
 
-.brand:hover .brandLogo{
-  transform: scale(1.05);
+/* hero уходит под fixed header */
+.appContent .hero{
+  margin-top: calc(var(--header-height) * -1);
 }
 
-.brandLogo__img{
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  display: block;
-  flex-shrink: 0;
+/* якоря не прячутся под header */
+section{
+  scroll-margin-top: var(--header-height);
 }
 
-.brandName{
-  font-family: "Cinzel", cursive;
-  font-size: 34px;
-  line-height: 1;
-  letter-spacing: 0.5px;
-  color: #6f63ff;
-  text-shadow: 0 2px 8px rgba(111, 99, 255, .25);
-  transition: color .3s ease, text-shadow .3s ease;
-  display: inline-flex;
-  align-items: baseline;
-}
-.brandInline{
-  font-family: "Cinzel", cursive;
-  font-size: 1.05em;
-  letter-spacing: .4px;
-  color:#6f63ff;
-}
-
-.brandAccent{
-  color:#ff7ab6;
-  font-size:1.15em;
-  margin-left: 1px;
-}
-
-
-/* якоря под fixed header */
-section{ scroll-margin-top: 84px; }
+/* =========================
+   CONTAINER
+   ========================= */
 
 .container{
-  max-width: 1100px;
+  width: min(var(--site-width), calc(100% - var(--site-gutter) * 2));
   margin: 0 auto;
-  padding: 42px 22px;
+  padding: 48px 0;
 }
 
-/* app shell */
-.appShell{ min-height: 100vh; display:flex; flex-direction:column; }
-.appContent{ flex: 1; padding-top: 84px; }
+/* =========================
+   TYPOGRAPHY
+   ========================= */
 
-.pageTitle{
-  font-family: "Inter", system-ui, sans-serif;
-  font-weight: 1000;
-  text-transform: uppercase;
-  color: var(--brown-900);
-  letter-spacing: 0.04em;
-}
-
+.pageTitle,
 h2{
+  margin-top: 0;
   font-weight: 900;
   text-transform: uppercase;
-  color: var(--brown-900);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* базовые ссылки */
+a{
+  color: inherit;
+}
+
+/* базовые изображения */
+img{
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 640px){
+  .container{
+    padding: 36px 0;
+  }
+}
+body{
+  margin: 0;
+  font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(62,199,183,.10), transparent 28%),
+    radial-gradient(circle at top right, rgba(255,122,182,.10), transparent 24%),
+    linear-gradient(180deg, var(--bg-soft), var(--bg-app));
+  color: var(--ink);
+  transition: background .25s ease, color .25s ease;
+}
+
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(circle at top left, rgba(73,216,199,.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(255,105,180,.08), transparent 24%),
+    linear-gradient(180deg, var(--bg-soft), var(--bg-app));
 }

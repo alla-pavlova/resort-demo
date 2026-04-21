@@ -1,13 +1,61 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { CartContext, type CartLine, type CartContextType } from "./CartContext";
 import { getItemById } from "../data/shopItems";
+import { shopProducts } from "../data/shopData";
+import {
+  CartContext,
+  type CartContextType,
+  type CartLine,
+  type BaseCartProduct,
+} from "./cart-context";
 
-const STORAGE_KEY = "ls-resort-cart";
+const STORAGE_KEY = "ALLSANUM-cart";
 
 type StoredCartItem = {
   id: string;
   quantity: number;
 };
+
+function getShopProductById(id: string) {
+  return shopProducts.find((product) => String(product.id) === String(id));
+}
+
+function normalizeShopProduct(
+  product: (typeof shopProducts)[number]
+): BaseCartProduct {
+  return {
+    id: String(product.id),
+    title: product.title,
+    subtitle: "Товар магазину",
+    price: product.price,
+    unit: "",
+    category: "shop",
+    slug: product.slug,
+    image: product.image,
+  };
+}
+
+function resolveItemById(id: string): BaseCartProduct | null {
+  const baseItem = getItemById(String(id));
+
+  if (baseItem) {
+    return {
+      id: String(baseItem.id),
+      title: baseItem.title,
+      subtitle: baseItem.subtitle,
+      price: baseItem.price,
+      unit: baseItem.unit,
+      category: baseItem.category,
+    };
+  }
+
+  const shopProduct = getShopProductById(String(id));
+
+  if (shopProduct) {
+    return normalizeShopProduct(shopProduct);
+  }
+
+  return null;
+}
 
 function getInitialCart(): CartLine[] {
   if (typeof window === "undefined") return [];
@@ -20,7 +68,7 @@ function getInitialCart(): CartLine[] {
 
     return parsed
       .map(({ id, quantity }) => {
-        const item = getItemById(id);
+        const item = resolveItemById(id);
         if (!item) return null;
         return { item, quantity };
       })
@@ -36,7 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const serialized: StoredCartItem[] = items.map(({ item, quantity }) => ({
-      id: item.id,
+      id: String(item.id),
       quantity,
     }));
 
@@ -44,15 +92,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items]);
 
   const addToCart = (itemId: string) => {
-    const item = getItemById(itemId);
+    const item = resolveItemById(String(itemId));
     if (!item) return;
 
     setItems((prev) => {
-      const existing = prev.find((line) => line.item.id === itemId);
+      const existing = prev.find(
+        (line) => String(line.item.id) === String(itemId)
+      );
 
       if (existing) {
         return prev.map((line) =>
-          line.item.id === itemId
+          String(line.item.id) === String(itemId)
             ? { ...line, quantity: line.quantity + 1 }
             : line
         );
@@ -63,14 +113,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const removeFromCart = (itemId: string) => {
-    setItems((prev) => prev.filter((line) => line.item.id !== itemId));
+    setItems((prev) =>
+      prev.filter((line) => String(line.item.id) !== String(itemId))
+    );
   };
 
   const decreaseQuantity = (itemId: string) => {
     setItems((prev) =>
       prev
         .map((line) =>
-          line.item.id === itemId
+          String(line.item.id) === String(itemId)
             ? { ...line, quantity: line.quantity - 1 }
             : line
         )

@@ -3,83 +3,163 @@
    ========================= */
 
 .scheduleGrid{
-  display:grid;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-@media (max-width: 860px){
-  .scheduleGrid{ grid-template-columns: 1fr; }
+  gap: 16px;
 }
 
+@media (max-width: 860px){
+  .scheduleGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   SCHEDULE CARD
+   ========================= */
+
 .scheduleCard{
-  background: var(--surface);
-  border: 1px solid var(--stroke);
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: var(--shadow);
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
 }
 
 .scheduleCard__head{
-  display:flex;
-  justify-content:space-between;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
-  align-items:flex-start;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
+
 .scheduleCard__title{
-  margin:0;
-  font-size: 18px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.05;
   font-weight: 1000;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
+
 .scheduleCard__addr{
   margin-top: 6px;
   color: var(--ink-soft);
   font-weight: 650;
   font-size: 13px;
-}
-.scheduleCard__note{
-  font-size: 12px;
-  font-weight: 900;
-  padding: 8px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--stroke);
-  background: rgba(255,255,255,.55);
-}
-:root[data-theme="dark"] .scheduleCard__note{
-  background: rgba(255,255,255,.06);
+  line-height: 1.45;
 }
 
+.scheduleCard__note{
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--accent);
+
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,79,163,.18);
+  background: rgba(255,79,163,.08);
+}
+
+/* =========================
+   ROWS
+   ========================= */
+
 .scheduleRows{
-  display:grid;
+  display: grid;
   gap: 10px;
 }
 
 .scheduleRow{
-  display:grid;
+  display: grid;
   grid-template-columns: 56px 84px 1fr;
   gap: 10px;
-  align-items:center;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(0,0,0,.06);
-  background: rgba(0,0,0,.03);
-}
-:root[data-theme="dark"] .scheduleRow{
-  border-color: rgba(255,255,255,.10);
-  background: rgba(255,255,255,.05);
+  align-items: center;
+
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,.05);
+  background: rgba(255,255,255,.72);
+
+  transition:
+    transform .18s ease,
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
 }
 
-.scheduleRow__day{ font-weight: 1000; }
-.scheduleRow__time{ font-weight: 900; }
-.scheduleRow__title{ font-weight: 650; }
+.scheduleRow:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.94);
+  border-color: rgba(62,199,183,.16);
+  box-shadow: 0 8px 18px rgba(31,56,76,.06);
+}
+
+.scheduleRow__day{
+  font-weight: 1000;
+  color: var(--ink);
+}
+
+.scheduleRow__time{
+  font-weight: 900;
+  color: var(--primary-2);
+}
+
+.scheduleRow__title{
+  font-weight: 650;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* =========================
+   PRICE CARD
+   ========================= */
 
 .priceCard{
-  background: var(--surface);
-  border: 1px solid var(--stroke);
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: var(--shadow);
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
 }
-.priceCard__title{ margin: 0 0 6px; font-weight: 1000; }
-.priceCard__lead{ margin: 0 0 10px; font-weight: 700; }
+
+.priceCard__title{
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 1000;
+  color: var(--ink);
+}
+
+.priceCard__lead{
+  margin: 0 0 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 640px){
+  .scheduleCard,
+  .priceCard{
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .scheduleRow{
+    grid-template-columns: 52px 74px 1fr;
+    padding: 10px 12px;
+  }
+
+  .scheduleCard__title,
+  .priceCard__title{
+    font-size: 18px;
+  }
+}

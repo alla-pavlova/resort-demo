@@ -24,7 +24,7 @@ import HealthCardsPage from "./pages/HealthCardsPage";
 
 import ShopPage from "./pages/ShopPage";
 import ShopProductPage from "./pages/ShopProductPage";
-import ShopCartPage from "./pages/ShopCartPage";
+// import ShopCartPage from "./pages/ShopCartPage";
 
 import CartPage from "./pages/CartPage";
 
@@ -56,8 +56,10 @@ export default function App() {
 
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/shop/:slug" element={<ShopProductPage />} />
-          <Route path="/shop-cart" element={<ShopCartPage />} />
           
+          <Route path="/shop-cart" element={<Navigate to="/cart" replace />}/>
+          <Route path="/shop/cart" element={<Navigate to="/cart" replace />}/>
+
           <Route path="/about" element={<AboutPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/schedule" element={<SchedulePage />} />

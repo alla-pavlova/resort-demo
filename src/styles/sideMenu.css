@@ -12,21 +12,26 @@
 .sideMenuWrap__backdrop{
   position: absolute;
   inset: 0;
-  background: rgba(24, 22, 32, 0.18);
+  background: rgba(46,58,69,.18);
   backdrop-filter: blur(4px);
 }
 
 .sideMenu{
   position: relative;
+  z-index: 2;
+
   width: min(392px, 92vw);
   height: 100%;
-  background:
-    linear-gradient(180deg, rgba(250,248,245,.98), rgba(245,241,236,.98));
-  color: #4a392f;
-  box-shadow: 16px 0 38px rgba(0,0,0,.12);
   overflow-y: auto;
   padding-bottom: 28px;
-  z-index: 2;
+
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(244,247,248,.96));
+  color: var(--ink);
+
+  box-shadow: 16px 0 38px rgba(31,56,76,.12);
+  border-right: 1px solid rgba(0,0,0,.05);
+
   animation: sideMenuSlide .30s cubic-bezier(.22,.8,.2,1);
 }
 
@@ -41,69 +46,91 @@
   }
 }
 
-/* top */
+/* =========================
+   TOP
+   ========================= */
+
 .sideMenu__top{
-  display: grid;
-  grid-template-columns: 1fr 1fr 58px;
-  align-items: stretch;
-  background: rgba(248,245,240,.98);
-  border-bottom: 1px solid rgba(74,57,47,.08);
   position: sticky;
   top: 0;
   z-index: 5;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 58px;
+  align-items: stretch;
+
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid rgba(0,0,0,.05);
+  backdrop-filter: blur(12px);
 }
 
 .sideMenu__tab{
   min-height: 68px;
   border: none;
-  background: rgba(236,232,225,.72);
-  color: #4a392f;
+  cursor: pointer;
+
+  background: rgba(255,255,255,.64);
+  color: var(--ink);
+
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: .2s ease;
+
+  transition: background .2s ease, color .2s ease;
+}
+
+.sideMenu__tab:hover{
+  background: rgba(255,255,255,.92);
 }
 
 .sideMenu__tab--active{
-  background: rgba(248,245,240,.98);
-  box-shadow: inset 0 -2px 0 #8b78ff;
+  background: rgba(255,255,255,.98);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--primary-2);
 }
 
 .sideMenu__close{
   border: none;
   background: transparent;
-  color: #4a392f;
+  color: var(--ink);
   font-size: 30px;
   cursor: pointer;
 }
 
-/* search */
+/* =========================
+   SEARCH
+   ========================= */
+
 .sideMenu__search{
   padding: 18px 20px 16px;
-  border-bottom: 1px solid rgba(74,57,47,.06);
+  border-bottom: 1px solid rgba(0,0,0,.05);
 }
 
 .sideMenu__searchBtn{
   width: 100%;
   min-height: 52px;
-  border-radius: 999px;
-  border: 1px solid rgba(74,57,47,.08);
-  background: rgba(255,255,255,.72);
+  padding: 0 18px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
-  color: #6c5a4f;
+
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.06);
+  background: rgba(255,255,255,.88);
+
+  color: var(--ink-soft);
   font-size: 16px;
   font-weight: 600;
+
   cursor: pointer;
-  transition: .2s ease;
+  transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .sideMenu__searchBtn:hover{
-  background: rgba(255,255,255,.92);
-  box-shadow: 0 6px 18px rgba(123,97,255,.08);
+  background: rgba(255,255,255,1);
+  border-color: rgba(62,199,183,.18);
+  box-shadow: 0 6px 18px rgba(31,56,76,.08);
 }
 
 .sideMenu__searchIcon{
@@ -112,29 +139,36 @@
   opacity: .72;
 }
 
-/* groups */
+/* =========================
+   GROUPS / SECTIONS
+   ========================= */
+
 .sideMenu__group{
-  border-bottom: 1px solid rgba(74,57,47,.06);
+  border-bottom: 1px solid rgba(0,0,0,.05);
 }
 
 .sideMenu__section{
+  position: relative;
   width: 100%;
   min-height: 58px;
   padding: 0 20px;
+
   border: none;
   background: transparent;
-  color: #4a392f;
+  color: var(--ink);
+
   text-align: left;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
+
   cursor: pointer;
-  position: relative;
   transition: background .2s ease, color .2s ease;
 }
 
 .sideMenu__section:hover{
-  background: rgba(123,97,255,.035);
+  background: rgba(62,199,183,.04);
+  color: var(--primary-2);
 }
 
 .sideMenu__section::after{
@@ -153,7 +187,10 @@
   opacity: .9;
 }
 
-/* accordion */
+/* =========================
+   ACCORDION
+   ========================= */
+
 .sideMenu__panel{
   display: grid;
   grid-template-rows: 0fr;
@@ -171,28 +208,34 @@
 }
 
 .sideMenu__links a{
-  text-decoration: none;
   padding: 11px 20px 11px 30px;
-  color: #6f5c52;
+  border-top: 1px solid rgba(0,0,0,.04);
+
+  text-decoration: none;
+  color: var(--ink-soft);
+
   font-size: 14px;
   font-weight: 500;
-  border-top: 1px solid rgba(74,57,47,.045);
+
   transition: background .2s ease, color .2s ease, padding-left .2s ease;
 }
 
 .sideMenu__links a:hover{
-  background: rgba(123,97,255,.05);
-  color: #6750f1;
+  background: rgba(255,79,163,.05);
+  color: var(--accent);
   padding-left: 34px;
 }
 
-/* meta */
+/* =========================
+   META
+   ========================= */
+
 .sideMenu__meta{
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 20px;
-  border-top: 1px solid rgba(74,57,47,.08);
+  border-top: 1px solid rgba(0,0,0,.06);
 }
 
 .sideMenu__meta a,
@@ -200,15 +243,21 @@
   border: none;
   background: transparent;
   padding: 0;
+
   text-align: left;
   text-decoration: none;
-  color: #4a392f;
+
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
+
   cursor: pointer;
 }
 
-/* account */
+/* =========================
+   ACCOUNT
+   ========================= */
+
 .sideMenu__account{
   padding: 8px 20px 0;
   display: flex;
@@ -217,32 +266,42 @@
 }
 
 .sideMenu__accountLink{
-  min-height: 40px;
-  border-radius: 999px;
-  border: 1px solid rgba(123,97,255,.12);
-  background: rgba(123,97,255,.08);
-  color: #5c49d6;
-  text-decoration: none;
+  min-height: 42px;
+  padding: 0 16px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255,79,163,.14);
+  background: rgba(255,79,163,.08);
+
+  color: var(--accent);
+  text-decoration: none;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .01em;
-  transition: .2s ease;
+
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
 
 .sideMenu__accountLink:hover{
-  background: rgba(123,97,255,.12);
+  background: rgba(255,79,163,.12);
+  border-color: rgba(255,79,163,.20);
+  transform: translateY(-1px);
 }
 
 .sideMenu__accountLink--ghost{
   background: transparent;
-  color: #6b5a50;
-  border-color: rgba(74,57,47,.1);
+  color: var(--ink-soft);
+  border-color: rgba(0,0,0,.08);
 }
 
-/* langs */
+/* =========================
+   LANGS
+   ========================= */
+
 .sideMenu__langs{
   display: flex;
   gap: 10px;
@@ -252,18 +311,69 @@
 .sideMenu__langs button{
   min-width: 54px;
   height: 36px;
+
   border-radius: 999px;
-  border: 1px solid rgba(74,57,47,.1);
-  background: rgba(255,255,255,.72);
-  color: #4a392f;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.88);
+
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
+
   cursor: pointer;
-  transition: .2s ease;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .sideMenu__langs button:hover{
   background: #fff;
-  border-color: rgba(123,97,255,.22);
-  color: #5c49d6;
+  border-color: rgba(62,199,183,.22);
+  color: var(--primary-2);
+}
+html[data-theme="dark"] .sideMenu{
+  background: var(--panel-bg);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sideMenu__tab{
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .sideMenu__tab--active{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sideMenu__section,
+html[data-theme="dark"] .sideMenu__links a,
+html[data-theme="dark"] .sideMenu__meta a,
+html[data-theme="dark"] .sideMenu__meta button{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sideMenu__links a{
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .sideMenu__links a:hover{
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .sideMenu__searchBtn{
+  background: rgba(255,255,255,.06);
+  color: var(--ink-soft);
+  border: 1px solid var(--stroke);
+}
+
+html[data-theme="dark"] .sideMenu__searchIcon{
+  opacity: .85;
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .sideMenu__close{
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .sideMenu__langs button{
+  color: var(--ink);
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--stroke);
 }

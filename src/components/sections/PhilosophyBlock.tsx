@@ -15,7 +15,7 @@ export default function PhilosophyBlock() {
 
         <h2 className="philosophyDiagonal__title">
           <span className="brandInline">
-            Lebed<span className="brandAccent">I</span>
+             ALL<span className="brandAccent">SANUM</span>
           </span>
           {" — "}
           {t("philosophy.title")}

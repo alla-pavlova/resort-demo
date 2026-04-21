@@ -129,6 +129,23 @@ function OfferCard({ offer }: { offer: Offer }) {
 }
 
 export default function HealthCardsPage() {
+  const navigate = useNavigate();
+
+  const token =
+    localStorage.getItem("access_token") || localStorage.getItem("token");
+
+  const rawMe = localStorage.getItem("me");
+  const me = rawMe ? JSON.parse(rawMe) : null;
+  const isAdmin = me?.role === "admin";
+
+  const handleAccountClick = () => {
+    navigate(token ? "/account" : "/auth");
+  };
+
+  const handleAdminClick = () => {
+    navigate(token && isAdmin ? "/admin" : "/auth");
+  };
+
   return (
     <div className="healthPage">
       <section className="healthHero">
@@ -149,13 +166,13 @@ export default function HealthCardsPage() {
               Кошик
             </Link>
 
-            <Link to="/account" className="heroAction">
+            <button type="button" className="heroAction" onClick={handleAccountClick}>
               Кабінет користувача
-            </Link>
+            </button>
 
-            <Link to="/admin" className="heroAction">
+            <button type="button" className="heroAction" onClick={handleAdminClick}>
               Адмін-панель
-            </Link>
+            </button>
           </div>
         </div>
       </section>

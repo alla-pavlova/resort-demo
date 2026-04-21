@@ -1,334 +1,268 @@
-/* ===== Search Popover (Miraculous Wing) ===== */
+/* =========================
+   SEARCH POPOVER
+   ========================= */
 
+/* overlay */
 .sp__overlay{
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display:flex;
-  align-items:flex-start;
-  justify-content:flex-end;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
   padding: 18px 18px 0;
-  background: rgba(8, 10, 18, .25);
+
+  background: rgba(46,58,69,.18);
   backdrop-filter: blur(6px);
+
   animation: spFade .18s ease-out;
 }
 
 @keyframes spFade{
-  from{ opacity:0; }
-  to{ opacity:1; }
+  from{ opacity: 0; }
+  to{ opacity: 1; }
 }
 
-.sp{
-  width: min(520px, calc(100vw - 24px));
+/* main panel */
+.sp,
+.searchPopover--pro{
+  width: min(560px, calc(100vw - 24px));
   border-radius: 18px;
-  background: rgba(16, 20, 34, .78);
-  border: 1px solid rgba(255,255,255,.14);
-  box-shadow: 0 18px 60px rgba(0,0,0,.45);
   overflow: hidden;
+
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(0,0,0,.05);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 18px 60px rgba(31,56,76,.16);
+  color: var(--ink);
+
   transform-origin: top right;
   animation: spPop .18s ease-out;
+
+  font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.searchPopover--pro{
+  right: 64px;
+  top: 76px;
 }
 
 @keyframes spPop{
-  from{ transform: translateY(-6px) scale(.98); opacity:.6; }
-  to{ transform: translateY(0) scale(1); opacity:1; }
+  from{
+    transform: translateY(-6px) scale(.98);
+    opacity: .6;
+  }
+  to{
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
-.sp__top{
-  display:flex;
-  align-items:center;
+/* =========================
+   TOP / INPUT
+   ========================= */
+
+.sp__top,
+.searchPopover--pro .searchPopover__row{
+  display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 12px 12px 10px;
-  border-bottom: 1px solid rgba(255,255,255,.10);
+
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,0,0,.05);
 }
 
 .sp__icon{
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  display:grid;
-  place-items:center;
-  color: rgba(255,255,255,.9);
-  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
-  border: 1px solid rgba(255,255,255,.12);
+
+  display: grid;
+  place-items: center;
+
+  color: var(--primary-2);
+  background: rgba(62,199,183,.08);
+  border: 1px solid rgba(62,199,183,.14);
 }
 
-.sp__input{
+.sp__input,
+.searchPopover--pro .searchInput{
   flex: 1;
   height: 40px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.95);
   padding: 0 14px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.06);
+  background: rgba(255,255,255,.82);
+
+  color: var(--ink);
   outline: none;
   font-weight: 650;
+  letter-spacing: .01em;
 }
 
-.sp__input::placeholder{
-  color: rgba(255,255,255,.55);
+.sp__input::placeholder,
+.searchPopover--pro .searchInput::placeholder{
+  color: var(--ink-muted);
 }
 
 .sp__close{
   width: 40px;
   height: 40px;
+
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.9);
+  border: 1px solid rgba(0,0,0,.06);
+  background: rgba(255,255,255,.82);
+
+  color: var(--ink);
   cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
 }
 
 .sp__close:hover{
-  background: rgba(255,255,255,.10);
+  background: #fff;
+  border-color: rgba(255,79,163,.16);
 }
 
-.sp__hint{
-  padding: 8px 14px 10px;
-}
+/* =========================
+   HINT / MUTED
+   ========================= */
 
-.sp__muted{
-  color: rgba(255,255,255,.62);
-  font-size: 12.5px;
-  font-weight: 650;
-}
-
-.sp__list{
-  max-height: min(60vh, 420px);
-  overflow: auto;
-  padding: 4px 6px 10px;
-}
-
-.sp__section{
-  padding: 10px 10px 6px;
-  color: rgba(255,255,255,.70);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.sp__row{
-  width: 100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap: 10px;
-  text-align:left;
-  padding: 10px 10px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  color: rgba(255,255,255,.92);
-  transition: .15s ease;
-}
-
-.sp__row:hover{
-  background: rgba(255,255,255,.06);
-  border-color: rgba(255,255,255,.10);
-}
-
-.sp__row.is-active{
-  background: rgba(255,255,255,.10);
-  border-color: rgba(255,255,255,.18);
-}
-
-.sp__rowMain{
-  min-width: 0;
-}
-
-.sp__title{
-  font-weight: 800;
-  font-size: 14px;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sp__route{
-  margin-top: 4px;
-  font-size: 12px;
-  color: rgba(255,255,255,.55);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sp__badge{
-  flex: 0 0 auto;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 900;
-  color: rgba(255,255,255,.92);
-  background: rgba(90, 120, 255, .22); /* под ваш синий */
-  border: 1px solid rgba(90, 120, 255, .35);
-}
-
-.sp__mark{
-  padding: 0 2px;
-  border-radius: 6px;
-  background: rgba(255, 125, 125, .22); /* коралл */
-  color: rgba(255,255,255,.96);
-}
-
-.sp__footer{
-  padding: 10px 14px 12px;
-  border-top: 1px solid rgba(255,255,255,.10);
-  color: rgba(255,255,255,.62);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.sp__kbd{
-  display:inline-block;
-  padding: 2px 8px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.86);
-  font-weight: 900;
-}
-/* ===== Search Popover PRO (Miraculous Wing) ===== */
-
-.searchPopover--pro{
-  /* левее, чем было: */
-  right: 64px;                 /* было 22px */
-  top: 76px;
-
-  width: min(560px, calc(100vw - 40px));
-  border-radius: 18px;
-
-  background: rgba(16, 18, 28, .74);
-  border: 1px solid rgba(255,255,255,.14);
-  backdrop-filter: blur(16px);
-
-  box-shadow: 0 18px 60px rgba(0,0,0,.45);
-  overflow: hidden;
-
-  font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-}
-
-/* верх */
-.searchPopover--pro .searchPopover__row{
-  padding: 12px;
-  border-bottom: 1px solid rgba(255,255,255,.10);
-}
-
-.searchPopover--pro .searchInput{
-  height: 40px;
-  border-radius: 999px;
-  font-weight: 650;
-  letter-spacing: .01em;
-}
-
-/* hint */
+.sp__hint,
 .searchPopover--pro .searchPopover__hint{
   padding: 10px 14px 8px;
   margin: 0;
-  font-size: 12.5px;
-  color: rgba(255,255,255,.65);
 }
 
-/* list */
+.sp__muted,
+.searchPopover--pro .searchPopover__hint{
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+/* =========================
+   LISTS
+   ========================= */
+
+.sp__list,
 .searchPopover--pro .searchPopover__list{
   max-height: min(60vh, 440px);
   overflow: auto;
   padding: 6px 8px 10px;
 }
 
-/* section row */
-.searchPopover__sectionRow{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap: 10px;
-  padding: 10px 8px 6px;
-}
-
+.sp__section,
 .searchPopover__section{
+  padding: 10px 8px 6px;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.70);
+  color: var(--ink-soft);
 }
 
-/* clear button (в секции “Недавние”) */
+.searchPopover__sectionRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 8px 6px;
+}
+
 .searchPopover__clear{
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.06);
+  background: rgba(255,255,255,.82);
+  color: var(--ink);
+
   border-radius: 999px;
   padding: 6px 10px;
+
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-}
-.searchPopover__clear:hover{
-  background: rgba(255,255,255,.10);
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
 }
 
-/* item */
+.searchPopover__clear:hover{
+  background: #fff;
+  border-color: rgba(62,199,183,.16);
+  color: var(--primary-2);
+}
+
+/* =========================
+   ROW / ITEM
+   ========================= */
+
+.sp__row,
 .searchPopover__item{
-  width:100%;
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 12px;
 
-  text-align:left;
-  padding: 10px 10px;
+  text-align: left;
+  padding: 10px;
   border-radius: 14px;
 
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition: .15s ease;
+
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
 }
 
+.sp__row:hover,
 .searchPopover__item:hover{
-  background: rgba(255,255,255,.06);
-  border-color: rgba(255,255,255,.10);
+  background: rgba(255,255,255,.96);
+  border-color: rgba(62,199,183,.14);
+  transform: translateY(-1px);
 }
 
+.sp__row.is-active,
 .searchPopover__item.is-active{
-  background: rgba(255,255,255,.10);
-  border-color: rgba(255,255,255,.18);
+  background: rgba(255,79,163,.08);
+  border-color: rgba(255,79,163,.16);
 }
 
+.sp__rowMain,
 .searchPopover__itemMain{
   min-width: 0;
 }
 
+.sp__title,
 .searchPopover__itemTitle{
   font-weight: 900;
   font-size: 14px;
   line-height: 1.15;
-  color: rgba(255,255,255,.95);
+  color: var(--ink);
 
   white-space: nowrap;
-  overflow:hidden;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.sp__route,
 .searchPopover__itemRoute{
   margin-top: 4px;
   font-size: 12px;
-  color: rgba(255,255,255,.55);
+  color: var(--ink-muted);
 
   white-space: nowrap;
-  overflow:hidden;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .searchPopover__snippet{
   margin-top: 6px;
   font-size: 12.5px;
-  color: rgba(255,255,255,.70);
   line-height: 1.35;
+  color: var(--ink-soft);
 
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -336,44 +270,108 @@
   overflow: hidden;
 }
 
-/* badge */
+/* =========================
+   BADGE / MARK
+   ========================= */
+
+.sp__badge,
 .searchPopover__badge{
   flex: 0 0 auto;
   margin-top: 2px;
 
   padding: 6px 10px;
   border-radius: 999px;
+
   font-size: 11px;
   font-weight: 900;
 
-  color: rgba(255,255,255,.92);
-  background: rgba(90, 120, 255, .22);
-  border: 1px solid rgba(90, 120, 255, .35);
+  color: var(--primary-2);
+  background: rgba(62,199,183,.10);
+  border: 1px solid rgba(62,199,183,.16);
 }
 
-/* highlight */
+.sp__mark,
 .searchPopover__mark{
   padding: 0 2px;
   border-radius: 6px;
-  background: rgba(255, 125, 125, .22);
-  color: rgba(255,255,255,.98);
+  background: rgba(255,79,163,.14);
+  color: var(--ink);
 }
 
-/* footer */
+/* =========================
+   FOOTER / KBD
+   ========================= */
+
+.sp__footer,
 .searchPopover__footer{
   padding: 10px 14px 12px;
-  border-top: 1px solid rgba(255,255,255,.10);
-  color: rgba(255,255,255,.62);
+  border-top: 1px solid rgba(0,0,0,.05);
+
+  color: var(--ink-soft);
   font-size: 12px;
   font-weight: 650;
 }
 
+.sp__kbd,
 .searchPopover__kbd{
-  display:inline-block;
+  display: inline-block;
   padding: 2px 8px;
+
   border-radius: 10px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.86);
+  border: 1px solid rgba(0,0,0,.06);
+  background: rgba(255,255,255,.82);
+
+  color: var(--ink);
   font-weight: 900;
+}
+html[data-theme="dark"] .sp{
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sp__icon,
+html[data-theme="dark"] .sp__close,
+html[data-theme="dark"] .searchPopover__clear,
+html[data-theme="dark"] .searchPopover__kbd{
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sp__input,
+html[data-theme="dark"] .searchInput{
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sp__input::placeholder,
+html[data-theme="dark"] .searchInput::placeholder{
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .sp__title,
+html[data-theme="dark"] .searchPopover__itemTitle{
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .sp__route,
+html[data-theme="dark"] .sp__snippet,
+html[data-theme="dark"] .searchPopover__itemRoute,
+html[data-theme="dark"] .searchPopover__snippet,
+html[data-theme="dark"] .searchPopover__hint,
+html[data-theme="dark"] .searchPopover__footer{
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .sp__row:hover,
+html[data-theme="dark"] .searchPopover__item:hover{
+  background: rgba(255,255,255,.05);
+  border-color: var(--stroke);
+}
+
+html[data-theme="dark"] .sp__badge,
+html[data-theme="dark"] .searchPopover__badge{
+  color: #fff;
 }

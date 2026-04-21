@@ -1,27 +1,25 @@
 {
-  "brand": "LebedI",
+  "brand": " ALLSANUM ",
   "menu": {
     "massage": "Massage",
     "training": "Training",
-    "herbs": "Selections",
+    "herbs": "Rehabilitation",
     "about": "About",
     "reviews": "Reviews",
     "bookViber": "Viber",
     "schedule": "Schedule",
     "blog": "Blog",
     "start": "Map",
-    "login": "Login",
-    "account": "Account",
-    "logout": "Logout"
+    "login": "Login"
   },
   "viber": {
-    "iryna": "Iryna",
-    "serhii": "Serhii",
+    "admin": "Administrator",
+    "owner": "Owner",
     "group": "Group"
   },
   "account": {
     "title": "Account",
-    "subtitle": "Your profile, bookings and messages will appear here.",
+    "subtitle": "Profile, bookings and history will be available here.",
     "admin": "Admin",
     "client": "Client",
     "home": "Home",
@@ -34,73 +32,73 @@
     "subscription": "Subscription"
   },
   "hero": {
-    "title": "We are the path to recovery",
-    "subtitle": "A city resort — without long trips",
+    "title": "Your path to recovery",
+    "subtitle": "Mens sana in corpore sano",
     "cta": "Book via Viber",
     "secondary": "Learn more"
   },
   "philosophy": {
-  "brand": "LebedI",
-  "title": "a space of attention to the person and the body",
-  "text": "is a space of attention to the person and the body. We listen carefully, calmly explore the causes of tension, pain, and fatigue, and study each person’s condition and health history.",
-  "sub": "Gradually, step by step, through movement, breath, and attention, the body regains strength and stability.",
-  "accent": "There is comfort, calm, and support here, but most importantly — steady inner work and a gradual return to balance.",
-  "words": "attention • movement • recovery"
-},
+    "brand": "ALLSANUM",
+    "title": "a space of care for body and mind",
+    "text": "We carefully listen and understand the causes of tension and fatigue.",
+    "sub": "Through movement and breath the body restores balance.",
+    "accent": "Comfort and support with focus on self-care.",
+    "words": "attention • movement • recovery"
+  },
   "home": {
-    "aboutTitle": "LebedI",
-    "aboutP1": "is a space for body and nervous system recovery.",
-    "aboutP2": "We combine yoga therapy, massage, and bodywork so you can recover in your usual rhythm of life — without long trips or resorts.",
+    "aboutTitle": " ALLSANUM ",
+    "aboutP1": "— a space for body and nervous system recovery.",
+    "aboutP2": "We combine yoga therapy, massage and bodywork.",
     "sections": {
       "massageTitle": "Massage",
-      "massageText": "Therapeutic, Thai and visceral massage practices.",
+      "massageText": "Different types of massage.",
       "trainingTitle": "Training",
-      "trainingText": "Formats for home, studio, and anti-stress.",
-      "herbsTitle": "Selections",
-      "herbsText": "Author herbal collections and recommendations.",
-      "aboutTitle": "About us",
-      "aboutText": "Experience, philosophy, and certifications.",
+      "trainingText": "Home, studio, anti-stress.",
+      "herbsTitle": "Rehabilitation",
+      "herbsText": "Exercises and консультации.",
+      "aboutTitle": "About",
+      "aboutText": "Photos and description.",
       "reviewsTitle": "Reviews",
-      "reviewsText": "Client feedback and real stories."
+      "reviewsText": "Client feedback."
     },
     "actions": {
-      "details": "Details →",
+      "details": "Learn more →",
       "formats": "Training formats →",
-      "collections": "Herbal collections →",
+      "collections": "Rehabilitation exercises →",
       "orderViber": "Order via Viber"
     }
   },
   "pages": {
     "massage": {
       "heroTitle": "Massage",
-      "heroSubtitle": "Therapeutic, Thai and visceral practices.",
+      "heroSubtitle": "Therapeutic and relaxation practices.",
       "topTitle": "Massage",
-      "topLead": "Therapeutic, Thai and visceral practices — gently, carefully, without rush.",
+      "topLead": "Soft and mindful bodywork.",
       "directionsTitle": "Directions",
       "dir1Title": "Therapeutic massage",
-      "dir1Text": "For back, neck, overall recovery and relaxation.",
+      "dir1Text": "For recovery.",
       "dir2Title": "Thai massage",
-      "dir2Text": "Mobility, stretching, feeling light in the body.",
+      "dir2Text": "Stretch and lightness.",
       "dir3Title": "Visceral practices",
-      "dir3Text": "Gentle work with abdomen and breathing for balance.",
-      "howTitle": "How the session goes",
-      "step1": "Short intro and your request: what bothers you, what you feel in the body.",
-      "step2": "The process (gently, with respect to boundaries).",
-      "step3": "After-care tips: water / rest / light movements.",
+      "dir3Text": "Abdominal work.",
+      "howTitle": "Session process",
+      "step1": "Discussion.",
+      "step2": "Session.",
+      "step3": "Recommendations.",
       "bookTitle": "Booking",
-      "bookText": "Fastest way — message on Viber. Include: name, request, suitable days/time.",
+      "bookText": "Contact via Viber.",
       "actions": {
         "bookViber": "Book via Viber",
-        "backHome": "← Back to Home",
-        "seeHomeBlock": "See block on Home"
+        "backHome": "← Home",
+        "seeHomeBlock": "View section"
       }
     }
   },
   "footer": {
-    "tagline": "A city resort — without long trips",
+    "tagline": "Mens sana in corpore sano",
     "contactsTitle": "Contacts",
-    "socialTitle": "Social media",
-    "addressNote": "Neil Armstrong St., 2D, 6th floor, room 614, BC \"CONTINENT\", Dnipro, Ukraine",
+    "socialTitle": "Social",
+    "addressNote": "",
     "websiteNote": "Website by Pavlova Alla.",
     "rights": "All rights reserved."
   }
