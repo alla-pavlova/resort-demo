@@ -51,8 +51,8 @@ export default function SiteFooter() {
             +38 (000) 000-00-00
           </a>
 
-          <a className="footer__link" href="mailto:allsanum@studio.com">
-            allsanum@studio.com
+          <a className="footer__link" href="mailto:allsanum@resort.com">
+            allsanum@resort.com
           </a>
 
           <div className="footer__muted">
@@ -69,7 +69,7 @@ export default function SiteFooter() {
           <div className="footer__social">
             <a
               className="socialBtn"
-              href="https://www.instagram.com/allsanum.in.the.city/"
+              href="https://www.instagram.com/allsanum.resort/"
               target="_blank"
               rel="noreferrer"
             >
@@ -78,7 +78,7 @@ export default function SiteFooter() {
 
             <a
               className="socialBtn"
-              href="https://www.facebook.com/allsanum.in.the.city"
+              href="https://www.facebook.com/allsanum.resort"
               target="_blank"
               rel="noreferrer"
             >

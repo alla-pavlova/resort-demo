@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { api } from "../../api/client";
-import type { ContactSendIn, SendResponse } from "../../api/types";
+import { endpoints } from "../../api/endpoints";
+import type { ContactSendIn } from "../../api/types";
 import CallButton from "../ui/CallButton";
 import { phones, viberLinks } from "../../config/contacts";
 
@@ -29,7 +29,7 @@ export default function ContactForm() {
     setNote("");
 
     try {
-      const res = await api.post<SendResponse>("/api/contact/send", form);
+      const res = await endpoints.sendContact(form);
       setNote(res.note);
       setStatus("ok");
       setNote(res.note);

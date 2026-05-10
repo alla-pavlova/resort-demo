@@ -34,7 +34,11 @@ export const endpoints = {
     api.get<ContactInfo>("/api/contact/info"),
 
   sendContact: (payload: ContactSendIn) =>
-    api.post<SendResponse>("/api/contact/send", payload),
+    api.post<SendResponse>("/api/contact/send", payload, {
+      headers: {
+        "Idempotency-Key": crypto.randomUUID(),
+      },
+    }),
 
   // ================= ADMIN LITE =================
 
